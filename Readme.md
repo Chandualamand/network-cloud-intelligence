@@ -24,7 +24,41 @@ The objective is to build a practical portfolio project demonstrating skills rel
 
 ---
 
-## 1. Enterprise Network Lab
+## 1. Project Architecture
+
+The project currently contains two independent practical components:
+
+1. An enterprise network lab created and tested in Cisco Packet Tracer.
+2. A Python-based monitoring application that monitors the local system and network connectivity.
+
+```mermaid
+flowchart TD
+    subgraph LAB["Enterprise Network Lab"]
+        A["Cisco Packet Tracer"]
+        B["Cisco Routers and Switches"]
+        C["PCs and Server"]
+        D["OSPF Area 0"]
+        A --> B
+        B --> C
+        B --> D
+    end
+
+    subgraph MON["Infrastructure Monitoring Application"]
+        E["Local System and Network"]
+        F["Python Monitoring Backend"]
+        G["FastAPI REST API"]
+        H["Web Monitoring Dashboard"]
+        E --> F
+        F --> G
+        G --> H
+    end
+```
+
+**Current implementation:** The Packet Tracer network and FastAPI monitoring application are separate. Direct monitoring of Packet Tracer devices through the FastAPI application is planned as a future enhancement.
+
+---
+
+## 2. Enterprise Network Lab
 
 ### Network Topology
 
@@ -32,8 +66,8 @@ The objective is to build a practical portfolio project demonstrating skills rel
 
 The Packet Tracer network consists of:
 
-- 2 Cisco routers
-- 2 Cisco switches
+- 2 Cisco 1941 routers
+- 2 Cisco 2960 switches
 - 4 client PCs
 - 1 server
 
@@ -60,7 +94,7 @@ The network contains two LANs connected through an inter-router link.
 
 ---
 
-## 2. Routing Configuration
+## 3. Routing Configuration
 
 OSPF (Open Shortest Path First) was configured to dynamically exchange routing information between R1 and R2.
 
@@ -86,7 +120,7 @@ The OSPF adjacency reached the FULL state.
 
 ---
 
-## 3. Network Verification
+## 4. Network Verification
 
 The following commands were used to verify the network.
 
@@ -132,7 +166,7 @@ This confirmed connectivity between LAN 1 and Server1 on LAN 2.
 
 ---
 
-## 4. Link Failure and Recovery Test
+## 5. Link Failure and Recovery Test
 
 A controlled link failure and recovery test was performed on the R1-to-R2 connection.
 
@@ -158,7 +192,7 @@ This demonstrated successful restoration of network connectivity after the link 
 
 ---
 
-## 5. Infrastructure Monitoring API
+## 6. Infrastructure Monitoring API
 
 The project also includes a Python-based monitoring application developed using FastAPI.
 
@@ -202,7 +236,7 @@ Open the API documentation:
 
 ---
 
-## 6. Dashboard Screenshot
+## 7. Dashboard Screenshot
 
 The monitoring dashboard provides a visual overview of system resources, network connectivity, interface statistics, traffic, and alerts.
 
@@ -210,7 +244,24 @@ The monitoring dashboard provides a visual overview of system resources, network
 
 ---
 
-## 7. Project Structure
+## 8. Packet Tracer Lab Download
+
+Download the Cisco Packet Tracer enterprise network lab file:
+
+[Download Network Cloud Intelligence Packet Tracer Lab](docs/network-cloud-intelligence.pkt)
+
+The lab includes:
+
+- Two Cisco 1941 routers
+- Two Cisco 2960 switches
+- Four PCs and one server
+- Two LANs connected through a point-to-point router link
+- OSPF routing in Area 0
+- End-to-end connectivity verification
+
+---
+
+## 9. Project Structure
 
 ```text
 network-cloud-intelligence/
@@ -221,8 +272,10 @@ network-cloud-intelligence/
 │   └── dashboard.html
 │
 ├── docs/
-│   └── screenshots/
-│       └── dashboard.png
+│   ├── screenshots/
+│   │   ├── dashboard.png
+│   │   └── topology.png
+│   └── network-cloud-intelligence.pkt
 │
 ├── .gitignore
 ├── Readme.md
@@ -231,7 +284,7 @@ network-cloud-intelligence/
 
 ---
 
-## 8. Project Learning Outcomes
+## 10. Project Learning Outcomes
 
 Through this project, the following practical concepts were implemented:
 
@@ -248,7 +301,7 @@ Through this project, the following practical concepts were implemented:
 
 ---
 
-## 9. Future Enhancements
+## 11. Future Enhancements
 
 Planned enhancements include:
 
@@ -277,18 +330,3 @@ This project is being developed incrementally as a practical network engineering
 B.Tech in Electronics and Communication Engineering
 
 GitHub: [Chandualamand](https://github.com/Chandualamand)
-
-
-## Packet Tracer Lab
-
-Download the Cisco Packet Tracer enterprise network lab:
-
-[Download Network Cloud Intelligence Packet Tracer Lab](docs/network-cloud-intelligence.pkt)
-
-The lab includes:
-- Two Cisco 1941 routers
-- Two Cisco 2960 switches
-- Four PCs and one server
-- Two LANs connected through a point-to-point router link
-- OSPF routing in Area 0
-- End-to-end connectivity verification
