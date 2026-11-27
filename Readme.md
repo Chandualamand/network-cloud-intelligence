@@ -1,7 +1,11 @@
+
 # Network & Cloud Intelligence
+
 ## Intelligent Network and Cloud Infrastructure Monitoring and Automation System
 
-### Project Overview
+![Network Cloud Intelligence Dashboard](docs/screenshots/dashboard.png)
+
+## Project Overview
 
 This project demonstrates network engineering, infrastructure monitoring, and automation concepts through a practical lab environment.
 
@@ -14,6 +18,7 @@ The project combines:
 - Network failure and recovery testing
 - Python-based infrastructure monitoring
 - REST API development using FastAPI
+- Web-based monitoring dashboard
 
 The objective is to build a practical portfolio project demonstrating skills relevant to Network Engineer, NOC Engineer, Network Operations, and Infrastructure Support roles.
 
@@ -147,7 +152,7 @@ The final connectivity test recorded:
 
 This demonstrated successful restoration of network connectivity after the link was brought back up.
 
-Note: This topology has a single inter-router path. The test demonstrates link failure and recovery, not automatic failover through a redundant path.
+**Note:** This topology has a single inter-router path. The test demonstrates link failure and recovery, not automatic failover through a redundant path.
 
 ---
 
@@ -187,15 +192,44 @@ uvicorn app.main:app --reload
 
 Open the dashboard:
 
-http://localhost:8000/dashboard
+[http://localhost:8000/dashboard](http://localhost:8000/dashboard)
 
 Open the API documentation:
 
-http://localhost:8000/docs
+[http://localhost:8000/docs](http://localhost:8000/docs)
 
 ---
 
-## 6. Project Learning Outcomes
+## 6. Dashboard Screenshot
+
+The monitoring dashboard provides a visual overview of system resources, network connectivity, interface statistics, traffic, and alerts.
+
+![Network Cloud Intelligence Dashboard](docs/screenshots/dashboard.png)
+
+---
+
+## 7. Project Structure
+
+```text
+network-cloud-intelligence/
+│
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   └── dashboard.html
+│
+├── docs/
+│   └── screenshots/
+│       └── dashboard.png
+│
+├── .gitignore
+├── Readme.md
+└── ...
+```
+
+---
+
+## 8. Project Learning Outcomes
 
 Through this project, the following practical concepts were implemented:
 
@@ -212,7 +246,7 @@ Through this project, the following practical concepts were implemented:
 
 ---
 
-## 7. Future Enhancements
+## 9. Future Enhancements
 
 Planned enhancements include:
 
@@ -231,3 +265,13 @@ The initial enterprise network lab is configured and tested.
 The FastAPI monitoring application and dashboard are operational.
 
 This project is being developed incrementally as a practical network engineering and infrastructure automation portfolio.
+
+---
+
+## Author
+
+**Chandra Sekhar Alamanda**
+
+B.Tech in Electronics and Communication Engineering
+
+GitHub: [Chandualamand](https://github.com/Chandualamand)
