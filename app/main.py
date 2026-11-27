@@ -628,3 +628,42 @@ def get_snmp_monitoring():
                 "Check the SNMP agent and configuration."
             ),
         )
+
+
+# --------------------------------------------------
+# Multi-device SNMP monitoring
+# --------------------------------------------------
+
+@app.get(
+    "/monitoring/snmp/devices",
+    tags=["Monitoring"],
+)
+def get_snmp_devices_monitoring():
+    """Collect SNMP metrics from all configured devices."""
+
+    from fastapi import HTTPException
+    from app.snmp_monitor import collect_all_snmp_metrics
+    from app.snmp_alerts import process_snmp_alerts
+
+    try:
+        metrics = collect_all_snmp_metrics()
+
+        # Process alerts for all successfully collected devices.
+        process_snmp_alerts(metrics)
+
+        # Return collection status, device metrics,
+        # and any device-specific errors.
+        return metrics
+
+    except Exception as error:
+        print(
+            f"Multi-device SNMP collection failed: {error}"
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Multi-device SNMP collection failed. "
+                "Check the SNMP configuration."
+            ),
+        )

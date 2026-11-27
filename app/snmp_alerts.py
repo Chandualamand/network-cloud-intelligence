@@ -1,3 +1,4 @@
+
 import os
 
 from app.database import save_alert
@@ -7,14 +8,12 @@ from app.database import save_alert
 # SNMP alert configuration
 # --------------------------------------------------
 
-# Default traffic warning threshold: 80 Mbps.
-# Override this in .env if needed.
 SNMP_TRAFFIC_WARNING_MBPS = float(
     os.getenv("SNMP_TRAFFIC_WARNING_MBPS", "80")
 )
 
-# Remember the last alert state to prevent duplicates.
-# Key format: (interface_index, alert_type)
+# Alert states are tracked independently per device.
+# Key format: (target, interface_index, alert_type)
 _last_alert_state = {}
 
 
@@ -23,11 +22,25 @@ _last_alert_state = {}
 # --------------------------------------------------
 
 def process_snmp_alerts(snmp_data):
-    """Generate SNMP alerts and save them to existing history."""
+    """
+    Process alerts for either one device or multiple devices.
+    """
 
+    if not isinstance(snmp_data, dict):
+        return
+
+    # Multi-device response.
+    if "devices" in snmp_data:
+        for device_data in snmp_data.get("devices", []):
+            process_snmp_alerts(device_data)
+
+        return
+
+    # Single-device response.
     if snmp_data.get("status") != "SUCCESS":
         return
 
+    target = snmp_data.get("target", "Unknown")
     timestamp = snmp_data.get("timestamp")
 
     interfaces = snmp_data.get("interfaces", [])
@@ -41,19 +54,24 @@ def process_snmp_alerts(snmp_data):
         # Interface status alert
         # --------------------------------------------------
 
-        status_key = (interface_index, "status")
+        status_key = (
+            target,
+            interface_index,
+            "status",
+        )
+
+        metric = (
+            f"SNMP {target} Interface {interface_name} "
+            f"(index {interface_index}) Status"
+        )
 
         if interface_status == "DOWN":
             severity = "CRITICAL"
 
-            metric = (
-                f"SNMP Interface {interface_name} "
-                f"(index {interface_index}) Status"
-            )
-
             message = (
-                f"SNMP interface {interface_name} "
-                f"(index {interface_index}) is DOWN"
+                f"SNMP device {target}: interface "
+                f"{interface_name} (index {interface_index}) "
+                f"is DOWN"
             )
 
             previous_severity = _last_alert_state.get(
@@ -77,7 +95,7 @@ def process_snmp_alerts(snmp_data):
             _last_alert_state[status_key] = None
 
         # UNKNOWN status is ignored.
-        # It does not generate an alert or clear an existing state.
+        # It does not generate an alert or clear existing state.
 
         # --------------------------------------------------
         # Interface traffic alert
@@ -86,7 +104,6 @@ def process_snmp_alerts(snmp_data):
         download_mbps = interface.get("download_mbps")
         upload_mbps = interface.get("upload_mbps")
 
-        # Rates may be None during the first sample.
         if download_mbps is None or upload_mbps is None:
             continue
 
@@ -98,10 +115,14 @@ def process_snmp_alerts(snmp_data):
             upload_mbps,
         )
 
-        traffic_key = (interface_index, "traffic")
+        traffic_key = (
+            target,
+            interface_index,
+            "traffic",
+        )
 
-        metric = (
-            f"SNMP Interface {interface_name} "
+        traffic_metric = (
+            f"SNMP {target} Interface {interface_name} "
             f"(index {interface_index}) Traffic"
         )
 
@@ -109,8 +130,9 @@ def process_snmp_alerts(snmp_data):
             severity = "WARNING"
 
             message = (
-                f"SNMP interface {interface_name} "
-                f"(index {interface_index}) traffic is high: "
+                f"SNMP device {target}: interface "
+                f"{interface_name} (index {interface_index}) "
+                f"traffic is high. "
                 f"Download {download_mbps:.3f} Mbps, "
                 f"Upload {upload_mbps:.3f} Mbps"
             )
@@ -122,7 +144,7 @@ def process_snmp_alerts(snmp_data):
             if previous_severity != severity:
                 save_alert(
                     timestamp=timestamp,
-                    metric=metric,
+                    metric=traffic_metric,
                     severity=severity,
                     value=highest_rate,
                     threshold=SNMP_TRAFFIC_WARNING_MBPS,

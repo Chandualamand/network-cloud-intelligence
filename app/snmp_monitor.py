@@ -21,20 +21,31 @@ SNMP_TARGET = os.getenv("SNMP_TARGET", "127.0.0.1")
 SNMP_COMMUNITY = os.getenv("SNMP_COMMUNITY", "")
 SNMP_TIMEOUT = float(os.getenv("SNMP_TIMEOUT", "2"))
 SNMP_RETRIES = int(os.getenv("SNMP_RETRIES", "1"))
+
 SNMP_INTERFACE_INDEX = int(
     os.getenv("SNMP_INTERFACE_INDEX", "2")
 )
 
+# Multiple targets separated by commas.
+SNMP_DEVICES = [
+    device.strip()
+    for device in os.getenv(
+        "SNMP_DEVICES",
+        SNMP_TARGET,
+    ).split(",")
+    if device.strip()
+]
+
 SYSTEM_OID = ".1.3.6.1.2.1.1"
 INTERFACE_TABLE_OID = ".1.3.6.1.2.1.2.2.1"
 
-# Interface table column OIDs
 IF_DESCR = ".1.3.6.1.2.1.2.2.1.2"
 IF_OPER_STATUS = ".1.3.6.1.2.1.2.2.1.8"
 IF_IN_OCTETS = ".1.3.6.1.2.1.2.2.1.10"
 IF_OUT_OCTETS = ".1.3.6.1.2.1.2.2.1.16"
 
-# Stores previous counters for traffic-rate calculation.
+# Traffic counters are tracked separately for each device.
+# Key format: (target, interface_index)
 _previous_counters = {}
 
 
@@ -42,13 +53,15 @@ _previous_counters = {}
 # SNMP command helper
 # --------------------------------------------------
 
-def snmp_walk(oid):
-    """Execute snmpwalk and return its output lines."""
+def snmp_walk(oid, target=None):
+    """Execute snmpwalk against a specified SNMP target."""
 
     if not SNMP_COMMUNITY:
         raise RuntimeError(
             "SNMP_COMMUNITY is missing from the .env file"
         )
+
+    device_target = target or SNMP_TARGET
 
     command = [
         "snmpwalk",
@@ -60,7 +73,7 @@ def snmp_walk(oid):
         str(SNMP_TIMEOUT),
         "-r",
         str(SNMP_RETRIES),
-        SNMP_TARGET,
+        device_target,
         oid,
     ]
 
@@ -73,10 +86,14 @@ def snmp_walk(oid):
     )
 
     if result.returncode != 0:
-        error_message = result.stderr.strip() or result.stdout.strip()
+        error_message = (
+            result.stderr.strip()
+            or result.stdout.strip()
+        )
 
         raise RuntimeError(
-            f"SNMP query failed for {oid}: {error_message}"
+            f"SNMP query failed for {device_target}, "
+            f"OID {oid}: {error_message}"
         )
 
     return result.stdout.splitlines()
@@ -140,6 +157,7 @@ def get_integer(value):
 # --------------------------------------------------
 
 def calculate_traffic_rates(
+    target,
     interface_index,
     bytes_received,
     bytes_sent,
@@ -148,9 +166,11 @@ def calculate_traffic_rates(
 
     now = time.monotonic()
 
-    previous = _previous_counters.get(interface_index)
+    counter_key = (target, interface_index)
 
-    _previous_counters[interface_index] = {
+    previous = _previous_counters.get(counter_key)
+
+    _previous_counters[counter_key] = {
         "bytes_received": bytes_received,
         "bytes_sent": bytes_sent,
         "time": now,
@@ -170,7 +190,10 @@ def calculate_traffic_rates(
             "upload_mbps": None,
         }
 
-    received_delta = bytes_received - previous["bytes_received"]
+    received_delta = (
+        bytes_received - previous["bytes_received"]
+    )
+
     sent_delta = bytes_sent - previous["bytes_sent"]
 
     # Counter32 wraps at 2^32.
@@ -195,18 +218,27 @@ def calculate_traffic_rates(
 
 
 # --------------------------------------------------
-# Main SNMP monitoring function
+# Single-device SNMP monitoring
 # --------------------------------------------------
 
-def collect_snmp_metrics():
-    """Collect system and interface metrics using SNMP."""
+def collect_snmp_metrics(target=None):
+    """
+    Collect system and interface metrics from one device.
+
+    If target is omitted, use the existing SNMP_TARGET.
+    """
+
+    device_target = target or SNMP_TARGET
 
     system_data = parse_snmp_lines(
-        snmp_walk(SYSTEM_OID)
+        snmp_walk(SYSTEM_OID, device_target)
     )
 
     interface_data = parse_snmp_lines(
-        snmp_walk(INTERFACE_TABLE_OID)
+        snmp_walk(
+            INTERFACE_TABLE_OID,
+            device_target,
+        )
     )
 
     system_name = clean_snmp_value(
@@ -232,6 +264,7 @@ def collect_snmp_metrics():
 
     interfaces = {}
 
+    # Discover interfaces.
     for oid, value in interface_data.items():
         if not oid.startswith(IF_DESCR + "."):
             continue
@@ -245,6 +278,7 @@ def collect_snmp_metrics():
             "name": clean_snmp_value(value),
         }
 
+    # Collect interface operational status.
     for oid, value in interface_data.items():
         if oid.startswith(IF_OPER_STATUS + "."):
             interface_index = int(
@@ -260,6 +294,7 @@ def collect_snmp_metrics():
                     else "DOWN"
                 )
 
+    # Collect received and transmitted counters.
     for oid, value in interface_data.items():
         if oid.startswith(IF_IN_OCTETS + "."):
             interface_index = int(
@@ -267,9 +302,9 @@ def collect_snmp_metrics():
             )
 
             if interface_index in interfaces:
-                interfaces[interface_index]["bytes_received"] = (
-                    get_integer(value) or 0
-                )
+                interfaces[interface_index][
+                    "bytes_received"
+                ] = get_integer(value) or 0
 
         elif oid.startswith(IF_OUT_OCTETS + "."):
             interface_index = int(
@@ -277,22 +312,25 @@ def collect_snmp_metrics():
             )
 
             if interface_index in interfaces:
-                interfaces[interface_index]["bytes_sent"] = (
-                    get_integer(value) or 0
-                )
+                interfaces[interface_index][
+                    "bytes_sent"
+                ] = get_integer(value) or 0
 
     interface_results = []
 
     for interface_index, interface in interfaces.items():
         bytes_received = interface.get(
-            "bytes_received", 0
+            "bytes_received",
+            0,
         )
 
         bytes_sent = interface.get(
-            "bytes_sent", 0
+            "bytes_sent",
+            0,
         )
 
         rates = calculate_traffic_rates(
+            device_target,
             interface_index,
             bytes_received,
             bytes_sent,
@@ -302,7 +340,8 @@ def collect_snmp_metrics():
             "index": interface_index,
             "name": interface["name"],
             "status": interface.get(
-                "status", "UNKNOWN"
+                "status",
+                "UNKNOWN",
             ),
             "bytes_received": bytes_received,
             "bytes_sent": bytes_sent,
@@ -322,13 +361,64 @@ def collect_snmp_metrics():
     return {
         "status": "SUCCESS",
         "protocol": "SNMPv2c",
-        "target": SNMP_TARGET,
+        "target": device_target,
         "system_name": system_name,
         "system_description": system_description,
         "system_uptime": system_uptime,
         "interface_count": len(interface_results),
         "interfaces": interface_results,
         "selected_interface": selected_interface,
+        "timestamp": datetime.now(
+            timezone.utc
+        ).isoformat(),
+    }
+
+
+# --------------------------------------------------
+# Multi-device SNMP monitoring
+# --------------------------------------------------
+
+def collect_all_snmp_metrics():
+    """
+    Collect SNMP metrics from all configured devices.
+
+    One failed device does not prevent collection
+    from the other configured devices.
+    """
+
+    devices = []
+    errors = []
+
+    for target in SNMP_DEVICES:
+        try:
+            metrics = collect_snmp_metrics(target)
+            devices.append(metrics)
+
+        except Exception as error:
+            errors.append({
+                "target": target,
+                "error": str(error),
+            })
+
+    if devices and errors:
+        overall_status = "PARTIAL"
+
+    elif devices:
+        overall_status = "SUCCESS"
+
+    else:
+        overall_status = "FAILED"
+
+    return {
+        "status": overall_status,
+        "protocol": "SNMPv2c",
+        "device_count": len(devices),
+        "total_interfaces": sum(
+            device["interface_count"]
+            for device in devices
+        ),
+        "devices": devices,
+        "errors": errors,
         "timestamp": datetime.now(
             timezone.utc
         ).isoformat(),
