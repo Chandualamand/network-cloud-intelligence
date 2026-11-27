@@ -5,6 +5,12 @@
 
 ![Network Cloud Intelligence Dashboard](docs/screenshots/dashboard.png)
 
+### Enterprise Network Topology
+
+![Packet Tracer Enterprise Network Topology](docs/screenshots/topology.png)
+
+---
+
 ## Project Overview
 
 This project demonstrates network engineering, infrastructure monitoring, and automation concepts through a practical lab environment.
@@ -61,8 +67,6 @@ flowchart TD
 ## 2. Enterprise Network Lab
 
 ### Network Topology
-
-![Packet Tracer Enterprise Network Topology](docs/screenshots/topology.png)
 
 The Packet Tracer network consists of:
 
