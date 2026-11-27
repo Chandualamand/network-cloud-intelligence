@@ -597,3 +597,29 @@ def monitoring_history(
 @app.get("/dashboard", tags=["Dashboard"])
 def dashboard():
     return FileResponse("app/dashboard.html")
+
+
+# --------------------------------------------------
+# SNMP monitoring
+# --------------------------------------------------
+
+@app.get("/monitoring/snmp", tags=["Monitoring"])
+def get_snmp_monitoring():
+    """Collect system and interface metrics using SNMP."""
+
+    from fastapi import HTTPException
+    from app.snmp_monitor import collect_snmp_metrics
+
+    try:
+        return collect_snmp_metrics()
+
+    except Exception as error:
+        print(f"SNMP collection failed: {error}")
+
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "SNMP collection failed. "
+                "Check the SNMP agent and configuration."
+            ),
+        )
