@@ -28,6 +28,8 @@ The objective is to build a practical portfolio project demonstrating skills rel
 
 ### Network Topology
 
+![Packet Tracer Enterprise Network Topology](docs/screenshots/topology.png)
+
 The Packet Tracer network consists of:
 
 - 2 Cisco routers
