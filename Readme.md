@@ -1,11 +1,10 @@
-
 # Network & Cloud Intelligence
 
 ## Intelligent Network and Cloud Infrastructure Monitoring and Automation System
 
 ![Network Cloud Intelligence Dashboard](docs/screenshots/dashboard.png)
 
-### Enterprise Network Topology
+**Enterprise Network Topology**
 
 ![Packet Tracer Enterprise Network Topology](docs/screenshots/topology.png)
 
@@ -13,29 +12,36 @@
 
 ## Project Overview
 
-This project demonstrates network engineering, infrastructure monitoring, and automation concepts through a practical lab environment.
+Network & Cloud Intelligence is a practical network engineering and infrastructure monitoring project developed to demonstrate enterprise networking, system monitoring, network traffic analysis, SNMP-based device monitoring, and infrastructure automation concepts.
 
-The project combines:
+The project combines two practical components:
 
-- Enterprise network design and configuration
-- Cisco router and switch configuration
+1. An enterprise network lab designed and tested using Cisco Packet Tracer.
+2. A Python-based infrastructure monitoring application with a FastAPI backend and web dashboard.
+
+The objective is to develop a portfolio project demonstrating skills relevant to Network Engineer, NOC Engineer, Network Operations, and Infrastructure Support roles.
+
+### Key Features
+
+- Enterprise network design using Cisco routers and switches
+- IPv4 addressing and subnetting
 - Dynamic routing using OSPF
-- Network connectivity verification
-- Network failure and recovery testing
-- Python-based infrastructure monitoring
-- REST API development using FastAPI
-- Web-based monitoring dashboard
-
-The objective is to build a practical portfolio project demonstrating skills relevant to Network Engineer, NOC Engineer, Network Operations, and Infrastructure Support roles.
+- Network connectivity and link recovery testing
+- CPU, memory, and disk monitoring
+- Network interface and traffic monitoring
+- TCP connectivity checks
+- SNMP system and interface monitoring
+- Multi-device SNMP collection support
+- Threshold-based alert processing
+- Historical monitoring data stored in SQLite
+- Web-based infrastructure monitoring dashboard
+- REST API developed using FastAPI
 
 ---
 
 ## 1. Project Architecture
 
-The project currently contains two independent practical components:
-
-1. An enterprise network lab created and tested in Cisco Packet Tracer.
-2. A Python-based monitoring application that monitors the local system and network connectivity.
+The project currently contains two independent practical components.
 
 ```mermaid
 flowchart TD
@@ -44,23 +50,31 @@ flowchart TD
         B["Cisco Routers and Switches"]
         C["PCs and Server"]
         D["OSPF Area 0"]
+
         A --> B
         B --> C
         B --> D
     end
 
     subgraph MON["Infrastructure Monitoring Application"]
-        E["Local System and Network"]
-        F["Python Monitoring Backend"]
-        G["FastAPI REST API"]
-        H["Web Monitoring Dashboard"]
-        E --> F
+        E["Local Linux System"]
+        F["SNMP Agents"]
+        G["Python Monitoring Backend"]
+        H["FastAPI REST API"]
+        I["SQLite Database"]
+        J["Web Monitoring Dashboard"]
+
+        E --> G
         F --> G
         G --> H
+        G --> I
+        H --> J
     end
 ```
 
-**Current implementation:** The Packet Tracer network and FastAPI monitoring application are separate. Direct monitoring of Packet Tracer devices through the FastAPI application is planned as a future enhancement.
+**Current implementation:** The Packet Tracer network and FastAPI monitoring application operate independently. The monitoring application currently collects data from the local WSL Linux system through SNMP. It supports configuring additional reachable SNMP agents.
+
+Direct live monitoring of the Packet Tracer routers and switches has not yet been integrated.
 
 ---
 
@@ -68,7 +82,7 @@ flowchart TD
 
 ### Network Topology
 
-The Packet Tracer network consists of:
+The Packet Tracer network includes:
 
 - 2 Cisco 1941 routers
 - 2 Cisco 2960 switches
@@ -98,7 +112,7 @@ The network contains two LANs connected through an inter-router link.
 
 ---
 
-## 3. Routing Configuration
+## 3. Dynamic Routing Configuration
 
 OSPF (Open Shortest Path First) was configured to dynamically exchange routing information between R1 and R2.
 
@@ -126,7 +140,7 @@ The OSPF adjacency reached the FULL state.
 
 ## 4. Network Verification
 
-The following commands were used to verify the network.
+The following Cisco IOS commands were used to verify the network configuration.
 
 ### Interface Status
 
@@ -160,13 +174,7 @@ From PC1:
 ping 192.168.20.100
 ```
 
-Result:
-
-- 4 packets transmitted
-- 4 packets received
-- 0% packet loss
-
-This confirmed connectivity between LAN 1 and Server1 on LAN 2.
+The network lab was tested for end-to-end connectivity. Successful replies confirmed communication between the two LANs.
 
 ---
 
@@ -181,48 +189,136 @@ A controlled link failure and recovery test was performed on the R1-to-R2 connec
 3. The interface was restored using the `no shutdown` command.
 4. Connectivity was tested again.
 
-### Recovery Result
+After restoring the interface, connectivity was successfully verified.
 
-After restoring the interface, PC1 successfully reached Server1.
-
-The final connectivity test recorded:
-
-- 4 successful replies
-- 0% packet loss
-
-This demonstrated successful restoration of network connectivity after the link was brought back up.
-
-**Note:** This topology has a single inter-router path. The test demonstrates link failure and recovery, not automatic failover through a redundant path.
+**Limitation:** The topology has a single inter-router path. This test demonstrates link failure and recovery, not automatic failover through a redundant path.
 
 ---
 
-## 6. Infrastructure Monitoring API
+## 6. Infrastructure Monitoring Application
 
-The project also includes a Python-based monitoring application developed using FastAPI.
+The project includes a Python-based infrastructure monitoring application developed using FastAPI.
 
-### Technologies
+### Technology Stack
 
-- Python
-- FastAPI
-- Uvicorn
-- psutil
-- HTML
-- REST API
+| Technology | Purpose |
+|---|---|
+| Python | Monitoring logic and backend |
+| FastAPI | REST API |
+| Uvicorn | Application server |
+| psutil | System resource and network metrics |
+| Net-SNMP | SNMP data collection |
+| SQLite | Historical data and alert storage |
+| HTML, CSS, JavaScript | Monitoring dashboard |
 
-### Monitoring Features
+### System Monitoring
+
+The application monitors:
+
+- CPU utilization
+- Memory utilization
+- Disk utilization
+- Operating system and hostname
+- Network interface information
+- Network traffic counters
+- Sampled upload and download rates
+
+### Network Monitoring
+
+The application performs TCP connectivity checks against configured external endpoints and displays connectivity and latency information.
+
+### Historical Monitoring
+
+Monitoring data is stored in SQLite and displayed through historical charts.
+
+The dashboard includes saved history for:
+
+- CPU utilization
+- Memory utilization
+- Disk utilization
+- Network traffic
+
+### Alert Processing
+
+The application includes threshold-based alert processing for system resources and SNMP interfaces.
+
+Configured system thresholds:
+
+| Metric | Warning | Critical |
+|---|---:|---:|
+| CPU | 80% | 90% |
+| Memory | 80% | 90% |
+| Disk | 85% | 95% |
+
+SNMP alert processing supports interface status changes and high traffic conditions.
+
+Alert history is stored in SQLite and displayed on the dashboard.
+
+---
+
+## 7. SNMP Device Monitoring
+
+The application uses SNMPv2c to collect system and interface information from configured SNMP agents.
+
+### SNMP Monitoring Features
+
+- System hostname and description
+- Interface discovery
+- Interface operational status
+- Received and transmitted byte counters
+- Sampled interface traffic rates
+- Multi-device SNMP collection
+- Device-level collection status
+- SNMP interface alert processing
+
+### Multi-Device Support
+
+The collector supports multiple SNMP targets configured through the environment settings.
+
+Example configuration:
+
+```env
+SNMP_TARGET=127.0.0.1
+SNMP_COMMUNITY=nci-lab
+SNMP_VERSION=2c
+SNMP_TIMEOUT=2
+SNMP_RETRIES=1
+SNMP_INTERFACE_INDEX=2
+SNMP_DEVICES=127.0.0.1
+```
+
+The current lab configuration monitors the local WSL Linux SNMP agent at `127.0.0.1`.
+
+Additional devices can be configured by providing their reachable IP addresses in `SNMP_DEVICES`, separated by commas, provided that the devices have SNMP enabled and are accessible from the monitoring application.
+
+**Security note:** SNMPv2c uses a community string that is not encrypted. The current configuration is intended for a local lab environment, not production deployment. Production environments should use secure SNMP configurations such as SNMPv3 where supported.
+
+---
+
+## 8. Monitoring API
+
+The FastAPI application exposes REST endpoints for system, network, traffic, alert, history, and SNMP monitoring.
 
 | Endpoint | Function |
 |---|---|
 | `/health` | Application health check |
 | `/monitoring/server` | CPU, memory, disk, OS, and hostname |
-| `/monitoring/alerts` | Resource threshold alerts |
-| `/monitoring/network` | TCP reachability and latency checks |
-| `/monitoring/interfaces` | Network interface information |
-| `/monitoring/traffic` | Network traffic rate calculation |
 | `/monitoring/overview` | Combined monitoring information |
+| `/monitoring/network` | TCP connectivity and latency checks |
+| `/monitoring/interfaces` | Network interface information |
+| `/monitoring/traffic` | Network traffic information |
+| `/monitoring/alerts` | Current resource alerts |
+| `/monitoring/alerts/history` | Saved alert history |
+| `/monitoring/history` | Historical monitoring data |
+| `/monitoring/snmp` | Single-agent SNMP monitoring |
+| `/monitoring/snmp/devices` | Multi-device SNMP monitoring |
 | `/dashboard` | Web-based monitoring dashboard |
 
+The listed endpoints were verified to return HTTP 200 during project testing.
+
 ### Run the Application
+
+From the WSL Ubuntu terminal:
 
 ```bash
 cd ~/network-cloud-intelligence
@@ -234,23 +330,37 @@ Open the dashboard:
 
 [http://localhost:8000/dashboard](http://localhost:8000/dashboard)
 
-Open the API documentation:
+Open the interactive API documentation:
 
 [http://localhost:8000/docs](http://localhost:8000/docs)
 
 ---
 
-## 7. Dashboard Screenshot
+## 9. Dashboard
 
-The monitoring dashboard provides a visual overview of system resources, network connectivity, interface statistics, traffic, and alerts.
+The web dashboard provides a visual overview of system resources, network connectivity, interface statistics, traffic, historical metrics, and alerts.
+
+### Dashboard Screenshot
 
 ![Network Cloud Intelligence Dashboard](docs/screenshots/dashboard.png)
 
+The dashboard includes:
+
+- CPU, memory, and disk utilization cards
+- Network interface status
+- Total transmitted and received data
+- Upload and download rates
+- Historical resource charts
+- Network traffic history
+- Alert history
+- Single-agent SNMP interface monitoring
+- Multi-device SNMP monitoring
+
 ---
 
-## 8. Packet Tracer Lab Download
+## 10. Packet Tracer Lab Download
 
-Download the Cisco Packet Tracer enterprise network lab file:
+Download the Cisco Packet Tracer enterprise network lab:
 
 [Download Network Cloud Intelligence Packet Tracer Lab](docs/network-cloud-intelligence.pkt)
 
@@ -259,13 +369,13 @@ The lab includes:
 - Two Cisco 1941 routers
 - Two Cisco 2960 switches
 - Four PCs and one server
-- Two LANs connected through a point-to-point router link
+- Two LANs connected through a router link
 - OSPF routing in Area 0
-- End-to-end connectivity verification
+- Network connectivity verification
 
 ---
 
-## 9. Project Structure
+## 11. Project Structure
 
 ```text
 network-cloud-intelligence/
@@ -273,7 +383,13 @@ network-cloud-intelligence/
 ├── app/
 │   ├── __init__.py
 │   ├── main.py
+│   ├── database.py
+│   ├── snmp_monitor.py
+│   ├── snmp_alerts.py
 │   └── dashboard.html
+│
+├── data/
+│   └── monitoring.db
 │
 ├── docs/
 │   ├── screenshots/
@@ -281,49 +397,76 @@ network-cloud-intelligence/
 │   │   └── topology.png
 │   └── network-cloud-intelligence.pkt
 │
+├── scripts/
+│   └── add_multi_snmp_dashboard.py
+│
+├── .env
 ├── .gitignore
-├── Readme.md
-└── ...
+└── Readme.md
 ```
+
+Local environment configuration and monitoring database files are excluded from version control.
 
 ---
 
-## 10. Project Learning Outcomes
+## 12. Project Learning Outcomes
 
-Through this project, the following practical concepts were implemented:
+This project demonstrates practical implementation of:
 
 - IPv4 addressing and subnetting
-- Router and switch configuration
+- Cisco router and switch configuration
 - OSPF dynamic routing
 - Routing table verification
 - Network troubleshooting
-- Link failure and recovery
-- Network performance monitoring
+- Link failure and recovery testing
+- System resource monitoring
+- Network interface and traffic monitoring
+- SNMP-based device monitoring
 - Python scripting
 - REST API development
-- Infrastructure monitoring
+- SQLite data storage
+- Threshold-based alert processing
+- Web dashboard development
 
 ---
 
-## 11. Future Enhancements
+## 13. Current Limitations
 
-Planned enhancements include:
+The following limitations are acknowledged in the current implementation:
 
-- Monitoring Cisco devices through SNMP
-- Integrating network-device monitoring with the Python API
-- Adding historical monitoring data
-- Developing more advanced alerting
-- Extending the monitoring system toward cloud infrastructure
+- Packet Tracer devices are not directly integrated with the live SNMP monitoring application.
+- The current SNMP configuration monitors the local WSL Linux agent.
+- Additional SNMP devices must be reachable and have an SNMP agent enabled.
+- SNMPv2c is used for the lab configuration.
+- SNMP alert state is maintained in memory and resets when the application restarts.
+- The Packet Tracer topology does not include a redundant inter-router path for automatic failover.
+
+---
+
+## 14. Future Enhancements
+
+Potential future improvements include:
+
+- Integration with reachable physical or virtual network devices
+- Secure SNMPv3 support
+- Persistent SNMP alert state
+- Improved device availability monitoring
+- Cloud infrastructure monitoring
+- Authentication and role-based access control
+- Containerized deployment
+- Advanced network automation
 
 ---
 
 ## Project Status
 
-The initial enterprise network lab is configured and tested.
+The enterprise network lab has been configured and tested.
 
-The FastAPI monitoring application and dashboard are operational.
+The FastAPI monitoring application and dashboard are operational. System monitoring, historical data collection, alert processing, and SNMP monitoring are implemented.
 
-This project is being developed incrementally as a practical network engineering and infrastructure automation portfolio.
+The multi-device SNMP collector and dashboard have been integrated and verified with the currently configured local SNMP agent.
+
+This project is developed as a practical network engineering and infrastructure monitoring portfolio.
 
 ---
 
@@ -334,3 +477,5 @@ This project is being developed incrementally as a practical network engineering
 B.Tech in Electronics and Communication Engineering
 
 GitHub: [Chandualamand](https://github.com/Chandualamand)
+
+Project Repository: [Network & Cloud Intelligence](https://github.com/Chandualamand/network-cloud-intelligence)
