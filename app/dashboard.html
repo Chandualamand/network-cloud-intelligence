@@ -7,9 +7,7 @@
     <title>Network & Cloud Intelligence</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -24,15 +22,8 @@
             padding: 24px;
         }
 
-        header h1 {
-            margin: 0 0 8px;
-            font-size: 26px;
-        }
-
-        header p {
-            margin: 0;
-            color: #cbd5e1;
-        }
+        header h1 { margin: 0 0 8px; font-size: 26px; }
+        header p { margin: 0; color: #cbd5e1; }
 
         main {
             max-width: 1100px;
@@ -52,18 +43,15 @@
             gap: 18px;
         }
 
-        .card {
+        .card, .chart-card, .alert-section {
             background: white;
-            padding: 22px;
             border-radius: 12px;
             box-shadow: 0 3px 12px #00000010;
+            min-width: 0;
         }
 
-        .card h2 {
-            font-size: 16px;
-            color: #64748b;
-            margin-top: 0;
-        }
+        .card { padding: 22px; }
+        .card h2 { font-size: 16px; color: #64748b; margin-top: 0; }
 
         .value {
             font-size: 32px;
@@ -72,10 +60,7 @@
             overflow-wrap: anywhere;
         }
 
-        .details {
-            color: #64748b;
-            font-size: 14px;
-        }
+        .details { color: #64748b; font-size: 14px; }
 
         .progress {
             width: 100%;
@@ -94,13 +79,8 @@
             transition: width 0.5s ease;
         }
 
-        .progress-bar.warning {
-            background: #f59e0b;
-        }
-
-        .progress-bar.critical {
-            background: #dc2626;
-        }
+        .progress-bar.warning { background: #f59e0b; }
+        .progress-bar.critical { background: #dc2626; }
 
         .charts {
             display: grid;
@@ -109,21 +89,15 @@
             margin-top: 22px;
         }
 
-        .chart-card {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px #00000010;
-            min-width: 0;
-        }
+        .chart-card { padding: 20px; }
 
-        .chart-card h2 {
+        .chart-card h2, .alert-section h2 {
             margin: 0 0 6px;
             font-size: 17px;
             color: #334155;
         }
 
-        .chart-card p {
+        .chart-card p, .alert-section p {
             margin: 0 0 14px;
             font-size: 13px;
             color: #64748b;
@@ -141,36 +115,9 @@
             color: #64748b;
         }
 
-        footer {
-            margin-top: 25px;
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        .error {
-            color: #dc2626;
-        }
-
         .alert-section {
             margin-top: 22px;
-            background: white;
             padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px #00000010;
-            min-width: 0;
-        }
-
-        .alert-section h2 {
-            margin: 0 0 6px;
-            font-size: 17px;
-            color: #334155;
-        }
-
-        .alert-section p {
-            margin: 0 0 14px;
-            font-size: 13px;
-            color: #64748b;
         }
 
         .alert-table-wrap {
@@ -185,8 +132,7 @@
             min-width: 720px;
         }
 
-        .alert-table th,
-        .alert-table td {
+        .alert-table th, .alert-table td {
             padding: 11px 10px;
             border-bottom: 1px solid #e2e8f0;
             text-align: left;
@@ -207,28 +153,11 @@
             font-weight: bold;
         }
 
-        .severity.warning {
-            background: #fef3c7;
-            color: #92400e;
-        }
+        .severity.warning { background: #fef3c7; color: #92400e; }
+        .severity.critical, .severity.down { background: #fee2e2; color: #991b1b; }
+        .severity.up { background: #dcfce7; color: #166534; }
 
-        .severity.critical {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        .severity.up {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .severity.down {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        .alert-empty,
-        .alert-note {
+        .alert-empty, .alert-note {
             color: #64748b;
             font-size: 13px;
             padding: 12px 0;
@@ -242,1510 +171,2506 @@
             overflow-wrap: anywhere;
         }
 
+        /* Network Health Score */
+
+        .health-score-card {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .health-score-value {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 15px 0 8px;
+            color: #2563eb;
+        }
+
+        .health-score-status {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .health-score-status.good {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .health-score-status.degraded {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .health-score-status.critical {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .health-score-status.no-data {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .health-progress {
+            height: 14px;
+            width: 100%;
+            margin-top: 18px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .health-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #16a34a;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .health-progress-bar.good { background: #2563eb; }
+        .health-progress-bar.degraded { background: #f59e0b; }
+        .health-progress-bar.critical { background: #dc2626; }
+
+        footer {
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .error { color: #dc2626; }
+
+        /* Network Incident Monitoring */
+
+.incident-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.incident-button {
+    border: none;
+    border-radius: 6px;
+    padding: 9px 14px;
+    background: #2563eb;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.incident-button:hover {
+    background: #1d4ed8;
+}
+
+.incident-button.resolve {
+    background: #15803d;
+}
+
+.incident-button.resolve:hover {
+    background: #166534;
+}
+
+.incident-button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.incident-status {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.incident-description {
+    min-width: 250px;
+    max-width: 450px;
+    overflow-wrap: anywhere;
+}
+
+.incident-open {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.incident-resolved {
+    background: #dcfce7;
+    color: #166534;
+}
+        
+
         @media (max-width: 600px) {
-            header {
-                padding: 20px;
-            }
-
-            header h1 {
-                font-size: 22px;
-            }
-
-            main {
-                padding: 0 12px;
-            }
-
-            .cards {
-                grid-template-columns: 1fr;
-            }
-
-            .charts {
-                grid-template-columns: 1fr;
-            }
-
-            .card {
-                padding: 18px;
-            }
+            header { padding: 20px; }
+            header h1 { font-size: 22px; }
+            main { padding: 0 12px; }
+            .cards, .charts { grid-template-columns: 1fr; }
+            .card { padding: 18px; }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Network & Cloud Intelligence</h1>
-        <p>Infrastructure Monitoring Dashboard</p>
-    </header>
+<header>
+    <h1>Network & Cloud Intelligence</h1>
+    <p>Infrastructure Monitoring Dashboard</p>
+</header>
 
-    <main>
+<main>
 
-        <div class="status" id="status">
-            Loading monitoring data...
+    <div class="status" id="status">Loading monitoring data...</div>
+
+    <!-- Resource Monitoring Cards -->
+
+    <section class="cards">
+
+        <div class="card">
+            <h2>CPU Usage</h2>
+            <div class="value" id="cpu">--%</div>
+            <div class="details">Processor utilization</div>
+            <div class="progress"><div class="progress-bar" id="cpuBar"></div></div>
         </div>
 
-        <!-- Resource Monitoring Cards -->
+        <div class="card">
+            <h2>Memory Usage</h2>
+            <div class="value" id="memory">--%</div>
+            <div class="details">RAM utilization</div>
+            <div class="progress"><div class="progress-bar" id="memoryBar"></div></div>
+        </div>
 
-        <section class="cards">
+        <div class="card">
+            <h2>Disk Usage</h2>
+            <div class="value" id="disk">--%</div>
+            <div class="details">Root disk utilization</div>
+            <div class="progress"><div class="progress-bar" id="diskBar"></div></div>
+        </div>
+
+        <div class="card">
+            <h2>Network Interfaces</h2>
+            <div class="value" id="interfaces">--</div>
+            <div class="details" id="interfaceDetails">Interfaces UP / DOWN</div>
+        </div>
+
+        <div class="card">
+            <h2>Total Data Sent</h2>
+            <div class="value" id="sent">--</div>
+            <div class="details">Cumulative transmitted data</div>
+        </div>
+
+        <div class="card">
+            <h2>Total Data Received</h2>
+            <div class="value" id="received">--</div>
+            <div class="details">Cumulative received data</div>
+        </div>
+
+        <div class="card">
+            <h2>Upload Speed</h2>
+            <div class="value" id="uploadSpeed">-- Mbps</div>
+            <div class="details">Current sampled transmission rate</div>
+        </div>
+
+        <div class="card">
+            <h2>Download Speed</h2>
+            <div class="value" id="downloadSpeed">-- Mbps</div>
+            <div class="details">Current sampled reception rate</div>
+        </div>
+
+    </section>
+
+    <!-- Monitoring Charts -->
+
+    <section class="charts">
+
+        <div class="chart-card">
+            <h2>CPU History</h2>
+            <p>Saved samples · CPU utilization (%)</p>
+            <canvas id="cpuChart"></canvas>
+            <div class="chart-note" id="cpuChartNote">Loading history...</div>
+        </div>
+
+        <div class="chart-card">
+            <h2>Memory History</h2>
+            <p>Saved samples · RAM utilization (%)</p>
+            <canvas id="memoryChart"></canvas>
+            <div class="chart-note" id="memoryChartNote">Loading history...</div>
+        </div>
+
+        <div class="chart-card">
+            <h2>Disk History</h2>
+            <p>Saved samples · Disk utilization (%)</p>
+            <canvas id="diskChart"></canvas>
+            <div class="chart-note" id="diskChartNote">Loading history...</div>
+        </div>
+
+        <div class="chart-card">
+            <h2>Network Traffic History</h2>
+            <p>Calculated from saved byte-counter differences · Mbps</p>
+            <canvas id="trafficChart"></canvas>
+            <div class="chart-note" id="trafficChartNote">Loading history...</div>
+        </div>
+
+    </section>
+
+    <!-- Network Connectivity Monitoring -->
+
+    <section class="alert-section">
+
+        <h2>Network Connectivity Monitoring</h2>
+        <p>Live TCP connectivity checks and connection latency</p>
+
+        <div id="networkStatus" class="alert-note">
+            Loading network connectivity...
+        </div>
+
+        <div class="alert-table-wrap">
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>IP Address</th>
+                        <th>Status</th>
+                        <th>TCP Latency</th>
+                        <th>Error</th>
+                    </tr>
+                </thead>
+                <tbody id="networkLiveBody">
+                    <tr>
+                        <td colspan="5" class="alert-empty">Loading network checks...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 style="margin-top:22px;">Network Connectivity History</h2>
+        <p>Historical connectivity checks saved in SQLite</p>
+
+        <div id="networkHistoryStatus" class="alert-note">
+            Loading network history...
+        </div>
+
+        <div class="alert-table-wrap">
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Target</th>
+                        <th>IP Address</th>
+                        <th>Status</th>
+                        <th>Latency</th>
+                        <th>Error</th>
+                    </tr>
+                </thead>
+                <tbody id="networkHistoryBody">
+                    <tr>
+                        <td colspan="6" class="alert-empty">Loading history...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- Network Latency History Chart -->
+
+    <section class="charts">
+
+        <div class="chart-card">
+            <h2>Network Latency History</h2>
+            <p>Historical TCP connection latency · milliseconds</p>
+            <canvas id="networkLatencyChart"></canvas>
+            <div class="chart-note" id="networkLatencyChartNote">
+                Loading latency history...
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Network Uptime and Availability Monitoring -->
+
+    <section class="alert-section">
+
+        <h2>Network Uptime & Availability Monitoring</h2>
+        <p>Observed availability calculated from saved network connectivity checks</p>
+
+        <div id="availabilityStatus" class="alert-note">
+            Loading availability data...
+        </div>
+
+        <div class="cards">
 
             <div class="card">
-                <h2>CPU Usage</h2>
-                <div class="value" id="cpu">--%</div>
-                <div class="details">Processor utilization</div>
-                <div class="progress">
-                    <div class="progress-bar" id="cpuBar"></div>
+                <h2>Cloudflare Availability</h2>
+                <div class="value" id="cloudflareAvailability">--%</div>
+                <div class="details" id="cloudflareAvailabilityDetails">
+                    Loading recorded checks...
                 </div>
             </div>
 
             <div class="card">
-                <h2>Memory Usage</h2>
-                <div class="value" id="memory">--%</div>
-                <div class="details">RAM utilization</div>
-                <div class="progress">
-                    <div class="progress-bar" id="memoryBar"></div>
+                <h2>Google DNS Availability</h2>
+                <div class="value" id="googleAvailability">--%</div>
+                <div class="details" id="googleAvailabilityDetails">
+                    Loading recorded checks...
+                </div>
+            </div>
+
+        </div>
+
+        <h2 style="margin-top:22px;">Availability Details</h2>
+
+        <div class="alert-table-wrap">
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>IP Address</th>
+                        <th>Total Checks</th>
+                        <th>Successful</th>
+                        <th>Failed</th>
+                        <th>Availability</th>
+                        <th>Average Latency</th>
+                    </tr>
+                </thead>
+                <tbody id="availabilityTableBody">
+                    <tr>
+                        <td colspan="7" class="alert-empty">
+                            Loading availability...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="alert-note" id="availabilityPeriod">
+            Monitoring period loading...
+        </div>
+
+        <div class="alert-note">
+            Note: Availability is calculated from recorded checks during the
+            selected time window. It does not represent continuous uptime.
+        </div>
+
+    </section>
+
+    <!-- Network Health Score -->
+
+    <section class="alert-section">
+
+        <h2>Network Health Score</h2>
+        <p>
+            Overall network health calculated using observed availability
+            and average TCP latency
+        </p>
+
+        <div id="networkHealthStatus" class="alert-note">
+            Calculating network health...
+        </div>
+
+        <div class="cards">
+
+            <div class="card health-score-card">
+                <h2>Overall Network Health</h2>
+
+                <div class="health-score-value" id="overallHealthScore">
+                    -- / 100
+                </div>
+
+                <span
+                    id="overallHealthBadge"
+                    class="health-score-status no-data"
+                >
+                    LOADING
+                </span>
+
+                <div class="health-progress">
+                    <div
+                        id="overallHealthBar"
+                        class="health-progress-bar"
+                    ></div>
+                </div>
+
+                <div class="details" id="overallHealthDetails">
+                    Waiting for health calculations...
                 </div>
             </div>
 
             <div class="card">
-                <h2>Disk Usage</h2>
-                <div class="value" id="disk">--%</div>
-                <div class="details">Root disk utilization</div>
-                <div class="progress">
-                    <div class="progress-bar" id="diskBar"></div>
+                <h2>Cloudflare Health Score</h2>
+                <div class="value" id="cloudflareHealthScore">--</div>
+                <div id="cloudflareHealthBadge" class="health-score-status no-data">
+                    LOADING
+                </div>
+                <div class="details" id="cloudflareHealthDetails">
+                    Waiting for measurements...
                 </div>
             </div>
 
             <div class="card">
-                <h2>Network Interfaces</h2>
-                <div class="value" id="interfaces">--</div>
-                <div class="details" id="interfaceDetails">
-                    Interfaces UP / DOWN
+                <h2>Google DNS Health Score</h2>
+                <div class="value" id="googleHealthScore">--</div>
+                <div id="googleHealthBadge" class="health-score-status no-data">
+                    LOADING
+                </div>
+                <div class="details" id="googleHealthDetails">
+                    Waiting for measurements...
                 </div>
             </div>
 
-            <div class="card">
-                <h2>Total Data Sent</h2>
-                <div class="value" id="sent">--</div>
-                <div class="details">Cumulative transmitted data</div>
-            </div>
+        </div>
 
-            <div class="card">
-                <h2>Total Data Received</h2>
-                <div class="value" id="received">--</div>
-                <div class="details">Cumulative received data</div>
-            </div>
+        <h2 style="margin-top:22px;">Network Health Details</h2>
 
-            <div class="card">
-                <h2>Upload Speed</h2>
-                <div class="value" id="uploadSpeed">-- Mbps</div>
-                <div class="details">Current sampled transmission rate</div>
-            </div>
+        <div class="alert-table-wrap">
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>Availability</th>
+                        <th>Average Latency</th>
+                        <th>Latency Score</th>
+                        <th>Failed Checks</th>
+                        <th>Health Score</th>
+                        <th>Health Status</th>
+                    </tr>
+                </thead>
 
-            <div class="card">
-                <h2>Download Speed</h2>
-                <div class="value" id="downloadSpeed">-- Mbps</div>
-                <div class="details">Current sampled reception rate</div>
-            </div>
+                <tbody id="networkHealthTableBody">
+                    <tr>
+                        <td colspan="7" class="alert-empty">
+                            Loading network health data...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-        </section>
+        <div class="alert-note" id="networkHealthPeriod">
+            Monitoring period loading...
+        </div>
 
-        <!-- Monitoring Charts -->
+        <div class="alert-note">
+            Scoring model: Availability contributes 70% and latency contributes
+            30%. Latency thresholds are configurable lab values. This score is
+            an indicative monitoring metric, not an SLA or continuous uptime guarantee.
+        </div>
 
-        <section class="charts">
+    </section>
 
-            <div class="chart-card">
-                <h2>CPU History</h2>
-                <p>Saved samples · CPU utilization (%)</p>
-                <canvas id="cpuChart" aria-label="CPU history chart"></canvas>
-                <div class="chart-note" id="cpuChartNote">
-                    Loading history...
-                </div>
-            </div>
+    <!-- Alert History -->
 
-            <div class="chart-card">
-                <h2>Memory History</h2>
-                <p>Saved samples · RAM utilization (%)</p>
-                <canvas id="memoryChart" aria-label="Memory history chart"></canvas>
-                <div class="chart-note" id="memoryChartNote">
-                    Loading history...
-                </div>
-            </div>
+    <!-- Network Incident Monitoring -->
 
-            <div class="chart-card">
-                <h2>Disk History</h2>
-                <p>Saved samples · Disk utilization (%)</p>
-                <canvas id="diskChart" aria-label="Disk history chart"></canvas>
-                <div class="chart-note" id="diskChartNote">
-                    Loading history...
-                </div>
-            </div>
+    <section class="alert-section">
 
-            <div class="chart-card">
-                <h2>Network Traffic History</h2>
-                <p>Calculated from saved byte-counter differences · Mbps</p>
-                <canvas id="trafficChart" aria-label="Network traffic history chart"></canvas>
-                <div class="chart-note" id="trafficChartNote">
-                    Loading history...
-                </div>
-            </div>
+        <h2>Network Incident Monitoring</h2>
+        <p>
+            Automatically detected connectivity failures and high-latency incidents
+        </p>
 
-        </section>
+        <div class="incident-controls">
+            <button
+                class="incident-button"
+                onclick="loadNetworkIncidents()"
+            >
+                Refresh Incidents
+            </button>
 
-        <!-- Alert History -->
+            <span
+                id="incidentStatus"
+                class="incident-status"
+            >
+                Loading network incidents...
+            </span>
+        </div>
 
-        <section class="alert-section">
+        <h2 style="margin-top:22px;">Open Incidents</h2>
+        <p>Active incidents that require attention</p>
 
-            <h2>Alert History</h2>
-            <p>Saved CPU, memory and disk threshold alerts · newest first</p>
+        <div class="alert-table-wrap">
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>Detected</th>
+                        <th>Type</th>
+                        <th>Severity</th>
+                        <th>Target</th>
+                        <th>Description</th>
+                        <th>Occurrences</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
-            <div id="alertHistoryStatus" class="alert-note">
-                Loading alert history...
-            </div>
+                <tbody id="openIncidentBody">
+                    <tr>
+                        <td colspan="8" class="alert-empty">
+                            Loading open incidents...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-            <div class="alert-table-wrap">
-                <table class="alert-table">
-                    <thead>
-                        <tr>
-                            <th>Time</th>
-                            <th>Metric</th>
-                            <th>Severity</th>
-                            <th>Value</th>
-                            <th>Threshold</th>
-                            <th>Message</th>
-                        </tr>
-                    </thead>
+        <h2 style="margin-top:22px;">Incident History</h2>
+        <p>Previously detected and resolved network incidents</p>
 
-                    <tbody id="alertHistoryBody">
-                        <tr>
-                            <td colspan="6" class="alert-empty">
-                                Loading alerts...
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <div class="alert-table-wrap">
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>Detected</th>
+                        <th>Type</th>
+                        <th>Severity</th>
+                        <th>Target</th>
+                        <th>IP Address</th>
+                        <th>Description</th>
+                        <th>Occurrences</th>
+                        <th>Status</th>
+                        <th>Resolved At</th>
+                    </tr>
+                </thead>
 
-        </section>
+                <tbody id="incidentHistoryBody">
+                    <tr>
+                        <td colspan="9" class="alert-empty">
+                            Loading incident history...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-        <!-- SNMP Interface Monitoring -->
+        <div class="alert-note" style="margin-top:15px;">
+            Detection rule: 3 consecutive failed connectivity checks
+            trigger a critical incident. 3 consecutive successful checks
+            with latency above 200 ms trigger a high-latency warning.
+        </div>
 
-        <section class="alert-section">
+    </section>
 
-            <h2>SNMP Interface Monitoring</h2>
-            <p>System and interface metrics collected using SNMPv2c</p>
+    <section class="alert-section">
 
-            <div id="snmpStatus" class="alert-note">
-                Loading SNMP data...
-            </div>
+        <h2>Alert History</h2>
+        <p>Saved CPU, memory and disk threshold alerts · newest first</p>
 
-            <div class="alert-table-wrap">
-                <table class="alert-table">
+        <div id="alertHistoryStatus" class="alert-note">Loading alert history...</div>
 
-                    <thead>
-                        <tr>
-                            <th>Interface</th>
-                            <th>Status</th>
-                            <th>Received</th>
-                            <th>Sent</th>
-                            <th>Download</th>
-                            <th>Upload</th>
-                        </tr>
-                    </thead>
+        <div class="alert-table-wrap">
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Metric</th>
+                        <th>Severity</th>
+                        <th>Value</th>
+                        <th>Threshold</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody id="alertHistoryBody">
+                    <tr><td colspan="6" class="alert-empty">Loading alerts...</td></tr>
+                </tbody>
+            </table>
+        </div>
 
-                    <tbody id="snmpInterfaceBody">
-                        <tr>
-                            <td colspan="6" class="alert-empty">
-                                Loading SNMP interfaces...
-                            </td>
-                        </tr>
-                    </tbody>
+    </section>
 
-                </table>
-            </div>
+    <!-- SNMP Interface Monitoring -->
 
-            <div class="snmp-system-details" id="snmpSystemDetails">
-                System information loading...
-            </div>
+    <section class="alert-section">
 
-        </section>
+        <h2>SNMP Interface Monitoring</h2>
+        <p>System and interface metrics collected using SNMPv2c</p>
 
+        <div id="snmpStatus" class="alert-note">Loading SNMP data...</div>
 
-        <!-- Multi-Device SNMP Monitoring -->
+        <div class="alert-table-wrap">
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>Interface</th>
+                        <th>Status</th>
+                        <th>Received</th>
+                        <th>Sent</th>
+                        <th>Download</th>
+                        <th>Upload</th>
+                    </tr>
+                </thead>
+                <tbody id="snmpInterfaceBody">
+                    <tr><td colspan="6" class="alert-empty">Loading SNMP interfaces...</td></tr>
+                </tbody>
+            </table>
+        </div>
 
-        <section class="alert-section">
+        <div class="snmp-system-details" id="snmpSystemDetails">
+            System information loading...
+        </div>
 
-            <h2>Multi-Device SNMP Monitoring</h2>
-            <p>
-                Monitoring status and interface traffic
-                collected from configured SNMP devices
-            </p>
+    </section>
 
-            <div id="multiSnmpStatus" class="alert-note">
-                Loading multi-device SNMP data...
-            </div>
+    <!-- Multi-Device SNMP Monitoring -->
 
-            <div class="alert-table-wrap">
-                <table class="alert-table">
+    <section class="alert-section">
 
-                    <thead>
-                        <tr>
-                            <th>Device IP</th>
-                            <th>System Name</th>
-                            <th>Status</th>
-                            <th>Interfaces</th>
-                        </tr>
-                    </thead>
+        <h2>Multi-Device SNMP Monitoring</h2>
+        <p>Monitoring status and interface traffic collected from configured SNMP devices</p>
 
-                    <tbody id="multiSnmpDeviceBody">
-                        <tr>
-                            <td colspan="4" class="alert-empty">
-                                Loading devices...
-                            </td>
-                        </tr>
-                    </tbody>
+        <div id="multiSnmpStatus" class="alert-note">Loading multi-device SNMP data...</div>
 
-                </table>
-            </div>
+        <div class="alert-table-wrap">
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>Device IP</th>
+                        <th>System Name</th>
+                        <th>Status</th>
+                        <th>Interfaces</th>
+                    </tr>
+                </thead>
+                <tbody id="multiSnmpDeviceBody">
+                    <tr><td colspan="4" class="alert-empty">Loading devices...</td></tr>
+                </tbody>
+            </table>
+        </div>
 
-            <h2 style="margin-top: 22px;">
-                Device Interface Details
-            </h2>
+        <h2 style="margin-top:22px;">Device Interface Details</h2>
 
-            <div class="alert-table-wrap">
-                <table class="alert-table">
+        <div class="alert-table-wrap">
+            <table class="alert-table">
+                <thead>
+                    <tr>
+                        <th>Device IP</th>
+                        <th>Interface</th>
+                        <th>Status</th>
+                        <th>Received</th>
+                        <th>Sent</th>
+                        <th>Download</th>
+                        <th>Upload</th>
+                    </tr>
+                </thead>
+                <tbody id="multiSnmpInterfaceBody">
+                    <tr><td colspan="7" class="alert-empty">Loading interfaces...</td></tr>
+                </tbody>
+            </table>
+        </div>
 
-                    <thead>
-                        <tr>
-                            <th>Device IP</th>
-                            <th>Interface</th>
-                            <th>Status</th>
-                            <th>Received</th>
-                            <th>Sent</th>
-                            <th>Download</th>
-                            <th>Upload</th>
-                        </tr>
-                    </thead>
+    </section>
 
-                    <tbody id="multiSnmpInterfaceBody">
-                        <tr>
-                            <td colspan="7" class="alert-empty">
-                                Loading interfaces...
-                            </td>
-                        </tr>
-                    </tbody>
+    <footer>
+        <div id="updated">Last update: --</div>
+        <div>Dashboard refresh: 5 seconds · History collection: approximately every 30 seconds</div>
+        <div>
+            Metrics shown are from the system running this application,
+            not yet from Packet Tracer routers/switches.
+        </div>
+    </footer>
 
-                </table>
-            </div>
+</main>
 
-        </section>
+<script>
 
-        <!-- Footer -->
+// --------------------------------------------------
+// Utility functions
+// --------------------------------------------------
 
-        <footer>
-            <div id="updated">Last update: --</div>
+function formatBytes(bytes) {
+    const units = ["B", "KB", "MB", "GB", "TB"];
+    let value = Number(bytes) || 0;
+    let index = 0;
 
-            <div>
-                Dashboard refresh: 5 seconds · History collection: approximately every 30 seconds
-            </div>
+    while (value >= 1024 && index < units.length - 1) {
+        value /= 1024;
+        index++;
+    }
 
-            <div>
-                Metrics shown are from the system running this application,
-                not yet from Packet Tracer routers/switches.
-            </div>
-        </footer>
+    return value.toFixed(2) + " " + units[index];
+}
 
-    </main>
+function updateBar(barId, value) {
+    const bar = document.getElementById(barId);
+    const percentage = Math.max(0, Math.min(100, Number(value) || 0));
 
-    <script>
+    bar.style.width = percentage + "%";
+    bar.classList.remove("warning", "critical");
 
-        // --------------------------------------------------
-        // Utility functions
-        // --------------------------------------------------
+    if (percentage >= 90) {
+        bar.classList.add("critical");
+    } else if (percentage >= 75) {
+        bar.classList.add("warning");
+    }
+}
 
-        function formatBytes(bytes) {
-            const units = ["B", "KB", "MB", "GB", "TB"];
+function setTableMessage(bodyId, colspan, message) {
+    const body = document.getElementById(bodyId);
+    body.replaceChildren();
 
-            let value = Number(bytes) || 0;
-            let index = 0;
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
 
-            while (value >= 1024 && index < units.length - 1) {
-                value /= 1024;
-                index++;
-            }
+    cell.colSpan = colspan;
+    cell.className = "alert-empty";
+    cell.textContent = message;
 
-            return value.toFixed(2) + " " + units[index];
+    row.appendChild(cell);
+    body.appendChild(row);
+}
+
+function createStatusBadge(value, type) {
+    const badge = document.createElement("span");
+    badge.className = "severity " + type;
+    badge.textContent = value;
+    return badge;
+}
+
+// --------------------------------------------------
+// Dashboard overview
+// --------------------------------------------------
+
+async function loadDashboard() {
+    const status = document.getElementById("status");
+
+    try {
+        const response = await fetch("/monitoring/overview");
+
+        if (!response.ok) {
+            throw new Error("Overview API status: " + response.status);
         }
 
-        function updateBar(barId, value) {
-            const bar = document.getElementById(barId);
+        const data = await response.json();
 
-            const percentage = Math.max(
-                0,
-                Math.min(100, Number(value) || 0)
-            );
+        const cpu = data.resource_usage.cpu_percent;
+        const memory = data.resource_usage.memory_percent;
+        const disk = data.resource_usage.disk_percent;
 
-            bar.style.width = percentage + "%";
+        document.getElementById("cpu").textContent = cpu + "%";
+        updateBar("cpuBar", cpu);
 
-            bar.classList.remove("warning", "critical");
+        document.getElementById("memory").textContent = memory + "%";
+        updateBar("memoryBar", memory);
 
-            if (percentage >= 90) {
-                bar.classList.add("critical");
-            } else if (percentage >= 75) {
-                bar.classList.add("warning");
-            }
+        document.getElementById("disk").textContent = disk + "%";
+        updateBar("diskBar", disk);
+
+        document.getElementById("interfaces").textContent =
+            data.network.interfaces_up + " / " + data.network.interfaces_down;
+
+        document.getElementById("interfaceDetails").textContent =
+            "UP / DOWN (Total: " + data.network.interfaces_total + ")";
+
+        document.getElementById("sent").textContent =
+            formatBytes(data.network.total_bytes_sent);
+
+        document.getElementById("received").textContent =
+            formatBytes(data.network.total_bytes_received);
+
+        status.textContent =
+            data.system.hostname + " | " + data.system.operating_system;
+
+        status.classList.remove("error");
+
+        document.getElementById("updated").textContent =
+            "Last update: " + new Date().toLocaleTimeString();
+
+    } catch (error) {
+        status.textContent = "Unable to load overview: " + error.message;
+        status.classList.add("error");
+        console.error(error);
+    }
+}
+
+// --------------------------------------------------
+// Network traffic
+// --------------------------------------------------
+
+async function loadTraffic() {
+    try {
+        const response = await fetch("/monitoring/traffic");
+
+        if (!response.ok) {
+            throw new Error("Traffic API status: " + response.status);
         }
 
-        // --------------------------------------------------
-        // Dashboard overview
-        // --------------------------------------------------
+        const data = await response.json();
 
-        async function loadDashboard() {
-            const status = document.getElementById("status");
+        let upload = 0;
+        let download = 0;
 
-            try {
-                const response = await fetch("/monitoring/overview");
-
-                if (!response.ok) {
-                    throw new Error(
-                        "Overview API status: " + response.status
-                    );
-                }
-
-                const data = await response.json();
-
-                const cpu = data.resource_usage.cpu_percent;
-                const memory = data.resource_usage.memory_percent;
-                const disk = data.resource_usage.disk_percent;
-
-                document.getElementById("cpu").textContent =
-                    cpu + "%";
-
-                updateBar("cpuBar", cpu);
-
-                document.getElementById("memory").textContent =
-                    memory + "%";
-
-                updateBar("memoryBar", memory);
-
-                document.getElementById("disk").textContent =
-                    disk + "%";
-
-                updateBar("diskBar", disk);
-
-                document.getElementById("interfaces").textContent =
-                    data.network.interfaces_up +
-                    " / " +
-                    data.network.interfaces_down;
-
-                document.getElementById("interfaceDetails").textContent =
-                    "UP / DOWN (Total: " +
-                    data.network.interfaces_total +
-                    ")";
-
-                document.getElementById("sent").textContent =
-                    formatBytes(data.network.total_bytes_sent);
-
-                document.getElementById("received").textContent =
-                    formatBytes(data.network.total_bytes_received);
-
-                status.textContent =
-                    data.system.hostname +
-                    " | " +
-                    data.system.operating_system;
-
-                status.classList.remove("error");
-
-                document.getElementById("updated").textContent =
-                    "Last update: " +
-                    new Date().toLocaleTimeString();
-
-            } catch (error) {
-                status.textContent =
-                    "Unable to load overview: " +
-                    error.message;
-
-                status.classList.add("error");
-
-                console.error(error);
-            }
+        for (const item of data.interfaces || []) {
+            upload += Number(item.upload_mbps) || 0;
+            download += Number(item.download_mbps) || 0;
         }
 
-        // --------------------------------------------------
-        // Network traffic
-        // --------------------------------------------------
+        document.getElementById("uploadSpeed").textContent =
+            upload.toFixed(3) + " Mbps";
 
-        async function loadTraffic() {
-            try {
-                const response = await fetch("/monitoring/traffic");
+        document.getElementById("downloadSpeed").textContent =
+            download.toFixed(3) + " Mbps";
 
-                if (!response.ok) {
-                    throw new Error(
-                        "Traffic API status: " + response.status
-                    );
-                }
+    } catch (error) {
+        document.getElementById("uploadSpeed").textContent = "Unavailable";
+        document.getElementById("downloadSpeed").textContent = "Unavailable";
+        console.error("Traffic monitoring error:", error);
+    }
+}
 
-                const data = await response.json();
+// --------------------------------------------------
+// Line chart
+// --------------------------------------------------
 
-                let upload = 0;
-                let download = 0;
+function drawLineChart(canvasId, values, maxValue, suffix) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext("2d");
 
-                for (const item of data.interfaces || []) {
-                    upload += Number(item.upload_mbps) || 0;
-                    download += Number(item.download_mbps) || 0;
-                }
+    const rect = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
 
-                document.getElementById("uploadSpeed").textContent =
-                    upload.toFixed(3) + " Mbps";
+    const width = Math.max(280, rect.width);
+    const height = 220;
 
-                document.getElementById("downloadSpeed").textContent =
-                    download.toFixed(3) + " Mbps";
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
 
-            } catch (error) {
-                document.getElementById("uploadSpeed").textContent =
-                    "Unavailable";
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
 
-                document.getElementById("downloadSpeed").textContent =
-                    "Unavailable";
+    const left = 42;
+    const right = 12;
+    const top = 12;
+    const bottom = 28;
 
-                console.error(
-                    "Traffic monitoring error:",
-                    error
-                );
-            }
+    const plotWidth = width - left - right;
+    const plotHeight = height - top - bottom;
+
+    ctx.font = "11px Arial";
+    ctx.fillStyle = "#64748b";
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+        const y = top + plotHeight * i / 4;
+        const value = maxValue * (4 - i) / 4;
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(width - right, y);
+        ctx.stroke();
+
+        ctx.textAlign = "right";
+        ctx.fillText(
+            value.toFixed(maxValue <= 1 ? 1 : 0) + suffix,
+            left - 7,
+            y + 4
+        );
+    }
+
+    if (!values.length) {
+        ctx.textAlign = "center";
+        ctx.fillText("Waiting for samples", width / 2, height / 2);
+        return;
+    }
+
+    const points = values.map((item, index) => {
+        const x = values.length === 1
+            ? left + plotWidth / 2
+            : left + plotWidth * index / (values.length - 1);
+
+        const val = Math.max(0, Math.min(maxValue, Number(item.value) || 0));
+        const y = top + plotHeight * (1 - val / maxValue);
+
+        return { x, y, time: item.time };
+    });
+
+    ctx.strokeStyle = "#2563eb";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+
+    points.forEach((point, index) => {
+        if (index === 0) ctx.moveTo(point.x, point.y);
+        else ctx.lineTo(point.x, point.y);
+    });
+
+    ctx.stroke();
+
+    ctx.fillStyle = "#2563eb";
+
+    points.forEach(point => {
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    const first = new Date(points[0].time).toLocaleTimeString([], {
+        hour: "2-digit", minute: "2-digit"
+    });
+
+    const last = new Date(points[points.length - 1].time).toLocaleTimeString([], {
+        hour: "2-digit", minute: "2-digit"
+    });
+
+    ctx.fillStyle = "#64748b";
+    ctx.textAlign = "left";
+    ctx.fillText(first, left, height - 8);
+
+    ctx.textAlign = "right";
+    ctx.fillText(last, width - right, height - 8);
+}
+
+// --------------------------------------------------
+// Monitoring history
+// --------------------------------------------------
+
+async function loadHistory() {
+    try {
+        const response = await fetch("/monitoring/history?limit=100");
+
+        if (!response.ok) {
+            throw new Error("History API status: " + response.status);
         }
 
-        // --------------------------------------------------
-        // Line chart
-        // --------------------------------------------------
+        const data = await response.json();
+        const records = data.records || [];
 
-        function drawLineChart(
-            canvasId,
-            values,
-            maxValue,
-            suffix,
-            lineLabel
-        ) {
-            const canvas = document.getElementById(canvasId);
-            const ctx = canvas.getContext("2d");
+        const chronological = records.slice().sort(
+            (a, b) => new Date(a.timestamp) - new Date(b.timestamp)
+        );
 
-            const rect = canvas.getBoundingClientRect();
-            const ratio = window.devicePixelRatio || 1;
+        const toSeries = key => chronological.map(record => ({
+            time: record.timestamp,
+            value: Number(record[key]) || 0
+        }));
 
-            const width = Math.max(280, rect.width);
-            const height = 220;
+        drawLineChart("cpuChart", toSeries("cpu_usage_percent"), 100, "%");
+        drawLineChart("memoryChart", toSeries("memory_usage_percent"), 100, "%");
+        drawLineChart("diskChart", toSeries("disk_usage_percent"), 100, "%");
 
-            canvas.width = Math.round(width * ratio);
-            canvas.height = Math.round(height * ratio);
+        const traffic = [];
 
-            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-            ctx.clearRect(0, 0, width, height);
+        for (let i = 1; i < chronological.length; i++) {
+            const previous = chronological[i - 1];
+            const current = chronological[i];
 
-            const left = 42;
-            const right = 12;
-            const top = 12;
-            const bottom = 28;
+            const seconds = (
+                new Date(current.timestamp) - new Date(previous.timestamp)
+            ) / 1000;
 
-            const plotWidth = width - left - right;
-            const plotHeight = height - top - bottom;
+            if (seconds <= 0) continue;
 
-            ctx.font = "11px Arial";
-            ctx.fillStyle = "#64748b";
-            ctx.strokeStyle = "#e2e8f0";
-            ctx.lineWidth = 1;
+            const sent = Math.max(0, current.bytes_sent - previous.bytes_sent);
+            const received = Math.max(0, current.bytes_received - previous.bytes_received);
 
-            for (let i = 0; i <= 4; i++) {
-                const y = top + plotHeight * i / 4;
-
-                const value =
-                    maxValue * (4 - i) / 4;
-
-                ctx.beginPath();
-                ctx.moveTo(left, y);
-                ctx.lineTo(width - right, y);
-                ctx.stroke();
-
-                ctx.textAlign = "right";
-
-                ctx.fillText(
-                    value.toFixed(maxValue <= 1 ? 1 : 0) + suffix,
-                    left - 7,
-                    y + 4
-                );
-            }
-
-            if (!values.length) {
-                ctx.textAlign = "center";
-
-                ctx.fillText(
-                    "Waiting for samples",
-                    width / 2,
-                    height / 2
-                );
-
-                return;
-            }
-
-            const points = values.map((item, index) => {
-                const x = values.length === 1
-                    ? left + plotWidth / 2
-                    : left + plotWidth * index / (values.length - 1);
-
-                const val = Math.max(
-                    0,
-                    Math.min(maxValue, Number(item.value) || 0)
-                );
-
-                const y =
-                    top + plotHeight * (1 - val / maxValue);
-
-                return {
-                    x,
-                    y,
-                    value: val,
-                    time: item.time
-                };
+            traffic.push({
+                time: current.timestamp,
+                value: (sent * 8) / seconds / 1000000,
+                download: (received * 8) / seconds / 1000000
             });
+        }
 
-            ctx.strokeStyle = "#2563eb";
-            ctx.lineWidth = 2.5;
+        drawTrafficChart("trafficChart", traffic);
 
+        const countText = records.length + " saved sample" +
+            (records.length === 1 ? "" : "s");
+
+        ["cpuChartNote", "memoryChartNote", "diskChartNote"].forEach(id => {
+            document.getElementById(id).textContent = countText;
+        });
+
+        document.getElementById("trafficChartNote").textContent =
+            countText + " · upload and download are shown as separate lines";
+
+    } catch (error) {
+        [
+            "cpuChartNote", "memoryChartNote",
+            "diskChartNote", "trafficChartNote"
+        ].forEach(id => {
+            document.getElementById(id).textContent =
+                "History unavailable: " + error.message;
+        });
+
+        console.error("History monitoring error:", error);
+    }
+}
+
+// --------------------------------------------------
+// Traffic history chart
+// --------------------------------------------------
+
+function drawTrafficChart(canvasId, values) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext("2d");
+
+    const rect = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+
+    const width = Math.max(280, rect.width);
+    const height = 220;
+
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    const left = 42;
+    const right = 12;
+    const top = 12;
+    const bottom = 28;
+
+    const plotWidth = width - left - right;
+    const plotHeight = height - top - bottom;
+
+    const peak = Math.max(
+        0.1,
+        ...values.map(item => Math.max(item.value, item.download))
+    );
+
+    const maxValue = peak * 1.15;
+
+    ctx.font = "11px Arial";
+    ctx.fillStyle = "#64748b";
+    ctx.strokeStyle = "#e2e8f0";
+
+    for (let i = 0; i <= 4; i++) {
+        const y = top + plotHeight * i / 4;
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(width - right, y);
+        ctx.stroke();
+
+        ctx.textAlign = "right";
+        ctx.fillText(
+            (maxValue * (4 - i) / 4).toFixed(2),
+            left - 7,
+            y + 4
+        );
+    }
+
+    if (!values.length) {
+        ctx.textAlign = "center";
+        ctx.fillText("Waiting for traffic samples", width / 2, height / 2);
+        return;
+    }
+
+    function plot(key, stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+
+        values.forEach((item, index) => {
+            const x = values.length === 1
+                ? left + plotWidth / 2
+                : left + plotWidth * index / (values.length - 1);
+
+            const value = Math.max(0, item[key]);
+            const y = top + plotHeight * (1 - value / maxValue);
+
+            if (index === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+
+        ctx.stroke();
+    }
+
+    plot("value", "#2563eb");
+    plot("download", "#0f766e");
+
+    const first = new Date(values[0].time).toLocaleTimeString([], {
+        hour: "2-digit", minute: "2-digit"
+    });
+
+    const last = new Date(values[values.length - 1].time).toLocaleTimeString([], {
+        hour: "2-digit", minute: "2-digit"
+    });
+
+    ctx.fillStyle = "#64748b";
+    ctx.textAlign = "left";
+    ctx.fillText(first, left, height - 8);
+
+    ctx.textAlign = "right";
+    ctx.fillText(last, width - right, height - 8);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#2563eb";
+    ctx.fillText("Upload", left, 10);
+
+    ctx.fillStyle = "#0f766e";
+    ctx.fillText("Download", left + 48, 10);
+}
+
+// --------------------------------------------------
+// Network latency history chart
+// --------------------------------------------------
+
+function drawNetworkLatencyChart(records) {
+    const canvas = document.getElementById("networkLatencyChart");
+    const note = document.getElementById("networkLatencyChartNote");
+
+    const ctx = canvas.getContext("2d");
+    const rect = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+
+    const width = Math.max(280, rect.width);
+    const height = 220;
+
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    const left = 48;
+    const right = 15;
+    const top = 28;
+    const bottom = 30;
+
+    const plotWidth = width - left - right;
+    const plotHeight = height - top - bottom;
+
+    const targets = [
+        { name: "Cloudflare", color: "#2563eb" },
+        { name: "Google DNS", color: "#0f766e" }
+    ];
+
+    const chronological = records
+        .filter(record =>
+            record.timestamp &&
+            record.latency_ms !== null &&
+            record.latency_ms !== undefined &&
+            Number.isFinite(Number(record.latency_ms)) &&
+            Number(record.latency_ms) >= 0
+        )
+        .slice()
+        .sort((a, b) =>
+            new Date(a.timestamp) - new Date(b.timestamp)
+        );
+
+    const series = targets.map(target => ({
+        ...target,
+        records: chronological.filter(
+            record => record.target_name === target.name
+        )
+    }));
+
+    const allValues = series.flatMap(item =>
+        item.records.map(record => Number(record.latency_ms))
+    );
+
+    if (!allValues.length) {
+        ctx.font = "12px Arial";
+        ctx.fillStyle = "#64748b";
+        ctx.textAlign = "center";
+        ctx.fillText("Waiting for latency samples", width / 2, height / 2);
+        note.textContent = "No successful latency measurements available yet.";
+        return;
+    }
+
+    const maxLatency = Math.max(10, ...allValues);
+    const maxValue = Math.ceil(maxLatency * 1.2 / 10) * 10;
+
+    ctx.font = "11px Arial";
+    ctx.fillStyle = "#64748b";
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+        const y = top + plotHeight * i / 4;
+        const value = maxValue * (4 - i) / 4;
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(width - right, y);
+        ctx.stroke();
+
+        ctx.textAlign = "right";
+        ctx.fillText(value.toFixed(0) + " ms", left - 7, y + 4);
+    }
+
+    const timestamps = chronological.map(record =>
+        new Date(record.timestamp).getTime()
+    );
+
+    const minTime = Math.min(...timestamps);
+    const maxTime = Math.max(...timestamps);
+    const timeRange = maxTime - minTime;
+
+    function getX(timestamp) {
+        if (timeRange === 0) {
+            return left + plotWidth / 2;
+        }
+
+        return left +
+            ((new Date(timestamp).getTime() - minTime) / timeRange) *
+            plotWidth;
+    }
+
+    function getY(value) {
+        return top + plotHeight * (1 - value / maxValue);
+    }
+
+    series.forEach(target => {
+        if (!target.records.length) return;
+
+        const points = target.records.map(record => ({
+            x: getX(record.timestamp),
+            y: getY(Number(record.latency_ms))
+        }));
+
+        ctx.strokeStyle = target.color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+
+        points.forEach((point, index) => {
+            if (index === 0) {
+                ctx.moveTo(point.x, point.y);
+            } else {
+                ctx.lineTo(point.x, point.y);
+            }
+        });
+
+        ctx.stroke();
+
+        ctx.fillStyle = target.color;
+
+        points.forEach(point => {
             ctx.beginPath();
+            ctx.arc(point.x, point.y, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+        });
+    });
 
-            points.forEach((point, index) => {
-                if (index === 0) {
-                    ctx.moveTo(point.x, point.y);
-                } else {
-                    ctx.lineTo(point.x, point.y);
-                }
-            });
+    const firstTime = new Date(minTime).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
 
-            ctx.stroke();
+    const lastTime = new Date(maxTime).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
 
-            ctx.fillStyle = "#2563eb";
+    ctx.fillStyle = "#64748b";
+    ctx.font = "11px Arial";
+    ctx.textAlign = "left";
+    ctx.fillText(firstTime, left, height - 8);
 
-            points.forEach(point => {
-                ctx.beginPath();
-                ctx.arc(point.x, point.y, 3, 0, Math.PI * 2);
-                ctx.fill();
-            });
+    ctx.textAlign = "right";
+    ctx.fillText(lastTime, width - right, height - 8);
 
-            const first = new Date(
-                points[0].time
-            ).toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit"
-            });
+    let legendX = left;
 
-            const last = new Date(
-                points[points.length - 1].time
-            ).toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit"
-            });
+    targets.forEach(target => {
+        const count = series.find(item =>
+            item.name === target.name
+        ).records.length;
 
-            ctx.fillStyle = "#64748b";
-            ctx.textAlign = "left";
+        if (!count) return;
 
-            ctx.fillText(
-                first,
-                left,
-                height - 8
-            );
+        ctx.fillStyle = target.color;
+        ctx.fillRect(legendX, 8, 12, 3);
 
-            ctx.textAlign = "right";
+        ctx.fillStyle = "#475569";
+        ctx.textAlign = "left";
+        ctx.fillText(target.name, legendX + 17, 12);
 
-            ctx.fillText(
-                last,
-                width - right,
-                height - 8
-            );
+        legendX += target.name === "Cloudflare" ? 105 : 110;
+    });
+
+    note.textContent =
+        "Cloudflare: " + series[0].records.length + " samples · " +
+        "Google DNS: " + series[1].records.length + " samples · " +
+        "Latest saved measurements shown";
+}
+
+// --------------------------------------------------
+// Live network connectivity and saved history
+// --------------------------------------------------
+
+async function loadNetworkMonitoring() {
+    const liveStatus = document.getElementById("networkStatus");
+    const historyStatus = document.getElementById("networkHistoryStatus");
+    const liveBody = document.getElementById("networkLiveBody");
+    const historyBody = document.getElementById("networkHistoryBody");
+
+    try {
+        const response = await fetch("/monitoring/network");
+
+        if (!response.ok) {
+            throw new Error("Network API status: " + response.status);
         }
 
-        // --------------------------------------------------
-        // Monitoring history
-        // --------------------------------------------------
+        const data = await response.json();
+        const results = data.results || [];
 
-        async function loadHistory() {
-            try {
-                const response = await fetch(
-                    "/monitoring/history?limit=100"
-                );
+        liveBody.replaceChildren();
 
-                if (!response.ok) {
-                    throw new Error(
-                        "History API status: " + response.status
-                    );
-                }
+        if (results.length === 0) {
+            setTableMessage("networkLiveBody", 5, "No network targets returned.");
+        } else {
+            results.forEach(item => {
+                const row = document.createElement("tr");
 
-                const data = await response.json();
+                const values = [
+                    item.name || "Unknown",
+                    item.ip_address || "—",
+                    item.reachable ? "UP" : "DOWN",
+                    item.tcp_connection_latency_ms !== null &&
+                    item.tcp_connection_latency_ms !== undefined
+                        ? Number(item.tcp_connection_latency_ms).toFixed(2) + " ms"
+                        : "N/A",
+                    item.error || "—"
+                ];
 
-                const records = data.records || [];
+                values.forEach((value, index) => {
+                    const cell = document.createElement("td");
 
-                const chronological = records.slice().sort(
-                    (a, b) =>
-                        new Date(a.timestamp) -
-                        new Date(b.timestamp)
-                );
-
-                const toSeries = key =>
-                    chronological.map(record => ({
-                        time: record.timestamp,
-                        value: Number(record[key]) || 0
-                    }));
-
-                drawLineChart(
-                    "cpuChart",
-                    toSeries("cpu_usage_percent"),
-                    100,
-                    "%",
-                    "CPU"
-                );
-
-                drawLineChart(
-                    "memoryChart",
-                    toSeries("memory_usage_percent"),
-                    100,
-                    "%",
-                    "Memory"
-                );
-
-                drawLineChart(
-                    "diskChart",
-                    toSeries("disk_usage_percent"),
-                    100,
-                    "%",
-                    "Disk"
-                );
-
-                const traffic = [];
-
-                for (let i = 1; i < chronological.length; i++) {
-                    const previous = chronological[i - 1];
-                    const current = chronological[i];
-
-                    const seconds =
-                        (
-                            new Date(current.timestamp) -
-                            new Date(previous.timestamp)
-                        ) / 1000;
-
-                    if (seconds <= 0) {
-                        continue;
+                    if (index === 2) {
+                        cell.appendChild(
+                            createStatusBadge(value, value === "UP" ? "up" : "down")
+                        );
+                    } else {
+                        cell.textContent = value;
                     }
 
-                    const sent = Math.max(
-                        0,
-                        current.bytes_sent -
-                        previous.bytes_sent
-                    );
-
-                    const received = Math.max(
-                        0,
-                        current.bytes_received -
-                        previous.bytes_received
-                    );
-
-                    traffic.push({
-                        time: current.timestamp,
-
-                        value:
-                            (sent * 8) /
-                            seconds /
-                            1000000,
-
-                        download:
-                            (received * 8) /
-                            seconds /
-                            1000000
-                    });
-                }
-
-                drawTrafficChart(
-                    "trafficChart",
-                    traffic
-                );
-
-                const countText =
-                    records.length +
-                    " saved sample" +
-                    (records.length === 1 ? "" : "s");
-
-                [
-                    "cpuChartNote",
-                    "memoryChartNote",
-                    "diskChartNote"
-                ].forEach(id => {
-                    document.getElementById(id).textContent =
-                        countText;
+                    row.appendChild(cell);
                 });
 
-                document.getElementById(
-                    "trafficChartNote"
-                ).textContent =
-                    countText +
-                    " · upload and download are shown as separate lines";
-
-            } catch (error) {
-                [
-                    "cpuChartNote",
-                    "memoryChartNote",
-                    "diskChartNote",
-                    "trafficChartNote"
-                ].forEach(id => {
-                    document.getElementById(id).textContent =
-                        "History unavailable: " + error.message;
-                });
-
-                console.error(
-                    "History monitoring error:",
-                    error
-                );
-            }
+                liveBody.appendChild(row);
+            });
         }
 
-        // --------------------------------------------------
-        // Traffic history chart
-        // --------------------------------------------------
+        liveStatus.textContent =
+            "Overall status: " + (data.status || "UNKNOWN") +
+            " · Targets checked: " + (data.targets_checked ?? results.length) +
+            " · Reachable: " + (data.targets_reachable ?? "—") +
+            " · Updated: " + new Date().toLocaleTimeString();
 
-        function drawTrafficChart(canvasId, values) {
-            const canvas = document.getElementById(canvasId);
-            const ctx = canvas.getContext("2d");
+        liveStatus.classList.toggle("error", data.status === "UNHEALTHY");
 
-            const rect = canvas.getBoundingClientRect();
-            const ratio = window.devicePixelRatio || 1;
+    } catch (error) {
+        liveStatus.textContent =
+            "Live network monitoring unavailable: " + error.message;
 
-            const width = Math.max(280, rect.width);
-            const height = 220;
+        liveStatus.classList.add("error");
+        setTableMessage("networkLiveBody", 5, "Unable to load live network checks.");
 
-            canvas.width = Math.round(width * ratio);
-            canvas.height = Math.round(height * ratio);
+        console.error("Live network monitoring error:", error);
+    }
 
-            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-            ctx.clearRect(0, 0, width, height);
+    try {
+        const response = await fetch("/monitoring/network/history?limit=100");
 
-            const left = 42;
-            const right = 12;
-            const top = 12;
-            const bottom = 28;
+        if (!response.ok) {
+            throw new Error("Network history API status: " + response.status);
+        }
 
-            const plotWidth = width - left - right;
-            const plotHeight = height - top - bottom;
+        const data = await response.json();
 
-            const peak = Math.max(
-                0.1,
-                ...values.map(item =>
-                    Math.max(item.value, item.download)
-                )
+        const records = (data.records || []).slice().sort(
+            (a, b) => new Date(a.timestamp) - new Date(b.timestamp)
+        );
+
+        drawNetworkLatencyChart(records);
+
+        historyBody.replaceChildren();
+
+        if (records.length === 0) {
+            setTableMessage(
+                "networkHistoryBody",
+                6,
+                "No network connectivity history has been saved yet."
             );
+        } else {
+            records.slice().reverse().forEach(record => {
+                const row = document.createElement("tr");
 
-            const maxValue = peak * 1.15;
+                const reachable =
+                    record.reachable === true ||
+                    record.reachable === 1 ||
+                    record.reachable === "1";
 
-            ctx.font = "11px Arial";
-            ctx.fillStyle = "#64748b";
-            ctx.strokeStyle = "#e2e8f0";
+                const values = [
+                    record.timestamp
+                        ? new Date(record.timestamp).toLocaleString()
+                        : "—",
+                    record.target_name || "Unknown",
+                    record.ip_address || "—",
+                    reachable ? "UP" : "DOWN",
+                    record.latency_ms !== null &&
+                    record.latency_ms !== undefined
+                        ? Number(record.latency_ms).toFixed(2) + " ms"
+                        : "N/A",
+                    record.error || "—"
+                ];
 
-            for (let i = 0; i <= 4; i++) {
-                const y = top + plotHeight * i / 4;
+                values.forEach((value, index) => {
+                    const cell = document.createElement("td");
 
-                ctx.beginPath();
-                ctx.moveTo(left, y);
-                ctx.lineTo(width - right, y);
-                ctx.stroke();
+                    if (index === 3) {
+                        cell.appendChild(
+                            createStatusBadge(value, value === "UP" ? "up" : "down")
+                        );
+                    } else {
+                        cell.textContent = value;
+                    }
 
-                ctx.textAlign = "right";
+                    row.appendChild(cell);
+                });
 
-                ctx.fillText(
-                    (maxValue * (4 - i) / 4).toFixed(2),
-                    left - 7,
-                    y + 4
-                );
-            }
+                historyBody.appendChild(row);
+            });
+        }
 
-            if (!values.length) {
-                ctx.textAlign = "center";
+        historyStatus.textContent =
+            (data.record_count ?? records.length) +
+            " saved connectivity records · Updated " +
+            new Date().toLocaleTimeString();
 
-                ctx.fillText(
-                    "Waiting for traffic samples",
-                    width / 2,
-                    height / 2
-                );
+        historyStatus.classList.remove("error");
 
+    } catch (error) {
+        historyStatus.textContent =
+            "Network history unavailable: " + error.message;
+
+        historyStatus.classList.add("error");
+
+        setTableMessage(
+            "networkHistoryBody",
+            6,
+            "Unable to load network connectivity history."
+        );
+
+        drawNetworkLatencyChart([]);
+        console.error("Network history error:", error);
+    }
+}
+
+// --------------------------------------------------
+// Network uptime and availability monitoring
+// --------------------------------------------------
+
+async function loadNetworkAvailability() {
+    const status = document.getElementById("availabilityStatus");
+    const tableBody = document.getElementById("availabilityTableBody");
+    const period = document.getElementById("availabilityPeriod");
+
+    try {
+        const response = await fetch(
+            "/monitoring/network/availability?hours=24"
+        );
+
+        if (!response.ok) {
+            throw new Error("Availability API status: " + response.status);
+        }
+
+        const data = await response.json();
+        const targets = data.targets || [];
+
+        const cloudflare = targets.find(
+            target => target.target_name === "Cloudflare"
+        );
+
+        const google = targets.find(
+            target => target.target_name === "Google DNS"
+        );
+
+        function updateTargetCard(target, valueId, detailsId) {
+            const valueElement = document.getElementById(valueId);
+            const detailsElement = document.getElementById(detailsId);
+
+            if (!target || target.total_checks === 0) {
+                valueElement.textContent = "N/A";
+                detailsElement.textContent = "No recorded checks in this period.";
                 return;
             }
 
-            function plot(key, stroke) {
-                ctx.strokeStyle = stroke;
-                ctx.lineWidth = 2.5;
-                ctx.beginPath();
+            valueElement.textContent =
+                Number(target.availability_percent).toFixed(2) + "%";
 
-                values.forEach((item, index) => {
-                    const x = values.length === 1
-                        ? left + plotWidth / 2
-                        : left + plotWidth * index / (values.length - 1);
+            detailsElement.textContent =
+                target.successful_checks + " successful · " +
+                target.failed_checks + " failed · " +
+                "Average latency: " +
+                (target.average_latency_ms !== null
+                    ? Number(target.average_latency_ms).toFixed(2) + " ms"
+                    : "N/A");
+        }
 
-                    const value = Math.max(0, item[key]);
+        updateTargetCard(
+            cloudflare,
+            "cloudflareAvailability",
+            "cloudflareAvailabilityDetails"
+        );
 
-                    const y =
-                        top + plotHeight * (1 - value / maxValue);
+        updateTargetCard(
+            google,
+            "googleAvailability",
+            "googleAvailabilityDetails"
+        );
 
-                    if (index === 0) {
-                        ctx.moveTo(x, y);
+        tableBody.replaceChildren();
+
+        if (!targets.length) {
+            setTableMessage(
+                "availabilityTableBody",
+                7,
+                "No recorded connectivity checks in the selected time window."
+            );
+        } else {
+            targets.forEach(target => {
+                const row = document.createElement("tr");
+
+                const values = [
+                    target.target_name || "Unknown",
+                    target.ip_address || "—",
+                    target.total_checks ?? 0,
+                    target.successful_checks ?? 0,
+                    target.failed_checks ?? 0,
+                    target.availability_percent !== null &&
+                    target.availability_percent !== undefined
+                        ? Number(target.availability_percent).toFixed(2) + "%"
+                        : "N/A",
+                    target.average_latency_ms !== null &&
+                    target.average_latency_ms !== undefined
+                        ? Number(target.average_latency_ms).toFixed(2) + " ms"
+                        : "N/A"
+                ];
+
+                values.forEach((value, index) => {
+                    const cell = document.createElement("td");
+
+                    if (index === 5) {
+                        const availability = Number(target.availability_percent);
+                        let type = "warning";
+
+                        if (availability === 100) {
+                            type = "up";
+                        } else if (availability < 90) {
+                            type = "down";
+                        }
+
+                        cell.appendChild(
+                            createStatusBadge(value, type)
+                        );
                     } else {
-                        ctx.lineTo(x, y);
+                        cell.textContent = value;
                     }
-                });
-
-                ctx.stroke();
-            }
-
-            plot("value", "#2563eb");
-            plot("download", "#0f766e");
-
-            const first = new Date(
-                values[0].time
-            ).toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit"
-            });
-
-            const last = new Date(
-                values[values.length - 1].time
-            ).toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit"
-            });
-
-            ctx.fillStyle = "#64748b";
-            ctx.textAlign = "left";
-
-            ctx.fillText(
-                first,
-                left,
-                height - 8
-            );
-
-            ctx.textAlign = "right";
-
-            ctx.fillText(
-                last,
-                width - right,
-                height - 8
-            );
-
-            ctx.textAlign = "left";
-            ctx.fillStyle = "#2563eb";
-
-            ctx.fillText(
-                "Upload",
-                left,
-                10
-            );
-
-            ctx.fillStyle = "#0f766e";
-
-            ctx.fillText(
-                "Download",
-                left + 48,
-                10
-            );
-        }
-
-        // --------------------------------------------------
-        // Alert history
-        // --------------------------------------------------
-
-        async function loadAlertHistory() {
-            const status =
-                document.getElementById("alertHistoryStatus");
-
-            const tableBody =
-                document.getElementById("alertHistoryBody");
-
-            try {
-                const response = await fetch(
-                    "/monitoring/alerts/history?limit=50"
-                );
-
-                if (!response.ok) {
-                    throw new Error(
-                        "Alert History API status: " +
-                        response.status
-                    );
-                }
-
-                const data = await response.json();
-
-                const records = data.records || [];
-
-                tableBody.replaceChildren();
-
-                if (!records.length) {
-                    const row = document.createElement("tr");
-                    const cell = document.createElement("td");
-
-                    cell.colSpan = 6;
-                    cell.className = "alert-empty";
-
-                    cell.textContent =
-                        "No alerts recorded yet. Alerts appear when a monitored metric crosses a threshold.";
 
                     row.appendChild(cell);
-                    tableBody.appendChild(row);
-
-                    status.textContent = "0 saved alerts";
-
-                    return;
-                }
-
-                records.forEach(record => {
-                    const row = document.createElement("tr");
-
-                    const timestamp = record.timestamp
-                        ? new Date(record.timestamp).toLocaleString()
-                        : "—";
-
-                    const severity =
-                        String(record.severity || "UNKNOWN")
-                            .toUpperCase();
-
-                    const severityClass =
-                        severity.toLowerCase();
-
-                    const values = [
-                        timestamp,
-                        record.metric || "—",
-                        severity,
-
-                        Number.isFinite(Number(record.value))
-                            ? Number(record.value).toFixed(1) + "%"
-                            : "—",
-
-                        Number.isFinite(Number(record.threshold))
-                            ? Number(record.threshold).toFixed(1) + "%"
-                            : "—",
-
-                        record.message || "—"
-                    ];
-
-                    values.forEach((value, index) => {
-                        const cell = document.createElement("td");
-
-                        if (index === 2) {
-                            const badge =
-                                document.createElement("span");
-
-                            badge.className =
-                                "severity " +
-                                (
-                                    severityClass === "critical"
-                                        ? "critical"
-                                        : "warning"
-                                );
-
-                            badge.textContent = value;
-
-                            cell.appendChild(badge);
-
-                        } else {
-                            cell.textContent = value;
-                        }
-
-                        row.appendChild(cell);
-                    });
-
-                    tableBody.appendChild(row);
                 });
 
-                status.textContent =
-                    records.length +
-                    " saved alert" +
-                    (records.length === 1 ? "" : "s") +
-                    " · refreshed " +
-                    new Date().toLocaleTimeString();
+                tableBody.appendChild(row);
+            });
+        }
 
-            } catch (error) {
-                status.textContent =
-                    "Alert history unavailable: " +
-                    error.message;
+        const start = data.period_start
+            ? new Date(data.period_start).toLocaleString()
+            : "—";
 
-                tableBody.replaceChildren();
+        const end = data.period_end
+            ? new Date(data.period_end).toLocaleString()
+            : "—";
 
+        period.textContent =
+            "Requested window: " + data.time_window_hours +
+            " hours · Recorded checks: " + data.total_records +
+            " · First window boundary: " + start +
+            " · Last window boundary: " + end;
+
+        status.textContent =
+            "Targets monitored: " + data.targets_monitored +
+            " · Total recorded checks: " + data.total_records +
+            " · Updated: " + new Date().toLocaleTimeString();
+
+        status.classList.remove("error");
+
+    } catch (error) {
+        status.textContent =
+            "Availability monitoring unavailable: " + error.message;
+
+        status.classList.add("error");
+
+        setTableMessage(
+            "availabilityTableBody",
+            7,
+            "Unable to load availability data."
+        );
+
+        document.getElementById("cloudflareAvailability").textContent = "N/A";
+        document.getElementById("googleAvailability").textContent = "N/A";
+
+        document.getElementById("cloudflareAvailabilityDetails").textContent =
+            "Availability data unavailable.";
+
+        document.getElementById("googleAvailabilityDetails").textContent =
+            "Availability data unavailable.";
+
+        period.textContent = "Unable to retrieve the monitoring period.";
+
+        console.error("Availability monitoring error:", error);
+    }
+}
+
+// --------------------------------------------------
+// Network Health Score
+// --------------------------------------------------
+
+function getHealthClass(status) {
+    switch (String(status || "").toUpperCase()) {
+        case "EXCELLENT":
+            return "";
+        case "GOOD":
+            return "good";
+        case "DEGRADED":
+            return "degraded";
+        case "CRITICAL":
+            return "critical";
+        default:
+            return "no-data";
+    }
+}
+
+function updateHealthBadge(elementId, status) {
+    const badge = document.getElementById(elementId);
+
+    badge.textContent = status || "NO DATA";
+    badge.className =
+        "health-score-status " + getHealthClass(status);
+}
+
+function updateHealthTarget(
+    target,
+    scoreId,
+    badgeId,
+    detailsId
+) {
+    const scoreElement = document.getElementById(scoreId);
+    const detailsElement = document.getElementById(detailsId);
+
+    if (!target || target.network_health_score === null ||
+        target.network_health_score === undefined) {
+
+        scoreElement.textContent = "N/A";
+        updateHealthBadge(badgeId, "NO DATA");
+        detailsElement.textContent =
+            "No recorded network measurements available.";
+
+        return;
+    }
+
+    scoreElement.textContent =
+        Number(target.network_health_score).toFixed(2) + " / 100";
+
+    updateHealthBadge(badgeId, target.health_status);
+
+    detailsElement.textContent =
+        "Availability: " +
+        Number(target.availability_percent).toFixed(2) +
+        "% · Average latency: " +
+        (target.average_latency_ms !== null
+            ? Number(target.average_latency_ms).toFixed(2) + " ms"
+            : "N/A") +
+        " · Failed checks: " + target.failed_checks;
+}
+
+async function loadNetworkHealth() {
+    const status = document.getElementById("networkHealthStatus");
+    const tableBody = document.getElementById("networkHealthTableBody");
+    const period = document.getElementById("networkHealthPeriod");
+
+    try {
+        const response = await fetch(
+            "/monitoring/network/health?hours=24"
+        );
+
+        if (!response.ok) {
+            throw new Error("Network health API status: " + response.status);
+        }
+
+        const data = await response.json();
+
+        const score = data.overall_network_health_score;
+        const overallStatus = data.overall_health_status;
+
+        const scoreElement =
+            document.getElementById("overallHealthScore");
+
+        const healthBar =
+            document.getElementById("overallHealthBar");
+
+        if (score === null || score === undefined) {
+            scoreElement.textContent = "N/A";
+            healthBar.style.width = "0%";
+            healthBar.className = "health-progress-bar";
+        } else {
+            const safeScore = Math.max(0, Math.min(100, Number(score)));
+
+            scoreElement.textContent =
+                safeScore.toFixed(2) + " / 100";
+
+            healthBar.style.width = safeScore + "%";
+
+            healthBar.className =
+                "health-progress-bar " +
+                getHealthClass(overallStatus);
+        }
+
+        updateHealthBadge("overallHealthBadge", overallStatus);
+
+        document.getElementById("overallHealthDetails").textContent =
+            "Targets with data: " + data.targets_with_data +
+            " / " + data.targets_monitored;
+
+        const targets = data.targets || [];
+
+        const cloudflare = targets.find(
+            target => target.target_name === "Cloudflare"
+        );
+
+        const google = targets.find(
+            target => target.target_name === "Google DNS"
+        );
+
+        updateHealthTarget(
+            cloudflare,
+            "cloudflareHealthScore",
+            "cloudflareHealthBadge",
+            "cloudflareHealthDetails"
+        );
+
+        updateHealthTarget(
+            google,
+            "googleHealthScore",
+            "googleHealthBadge",
+            "googleHealthDetails"
+        );
+
+        tableBody.replaceChildren();
+
+        if (!targets.length) {
+            setTableMessage(
+                "networkHealthTableBody",
+                7,
+                "No recorded network measurements available."
+            );
+        } else {
+            targets.forEach(target => {
                 const row = document.createElement("tr");
+
+                const values = [
+                    target.target_name || "Unknown",
+                    target.availability_percent !== null &&
+                    target.availability_percent !== undefined
+                        ? Number(target.availability_percent).toFixed(2) + "%"
+                        : "N/A",
+                    target.average_latency_ms !== null &&
+                    target.average_latency_ms !== undefined
+                        ? Number(target.average_latency_ms).toFixed(2) + " ms"
+                        : "N/A",
+                    target.latency_score !== null &&
+                    target.latency_score !== undefined
+                        ? target.latency_score
+                        : "N/A",
+                    target.failed_checks ?? 0,
+                    target.network_health_score !== null &&
+                    target.network_health_score !== undefined
+                        ? Number(target.network_health_score).toFixed(2)
+                        : "N/A",
+                    target.health_status || "NO DATA"
+                ];
+
+                values.forEach((value, index) => {
+                    const cell = document.createElement("td");
+
+                    if (index === 6) {
+                        cell.appendChild(
+                            createStatusBadge(
+                                value,
+                                getHealthClass(value) === "critical"
+                                    ? "down"
+                                    : getHealthClass(value) === "degraded"
+                                        ? "warning"
+                                        : getHealthClass(value) === "no-data"
+                                            ? "warning"
+                                            : "up"
+                            )
+                        );
+                    } else {
+                        cell.textContent = value;
+                    }
+
+                    row.appendChild(cell);
+                });
+
+                tableBody.appendChild(row);
+            });
+        }
+
+        const start = data.period_start
+            ? new Date(data.period_start).toLocaleString()
+            : "—";
+
+        const end = data.period_end
+            ? new Date(data.period_end).toLocaleString()
+            : "—";
+
+        period.textContent =
+            "Requested window: " + data.time_window_hours +
+            " hours · Start: " + start +
+            " · End: " + end;
+
+        status.textContent =
+            "Overall status: " + overallStatus +
+            " · Overall score: " +
+            (score !== null && score !== undefined
+                ? Number(score).toFixed(2) + " / 100"
+                : "N/A") +
+            " · Updated: " + new Date().toLocaleTimeString();
+
+        status.classList.remove("error");
+
+    } catch (error) {
+        status.textContent =
+            "Network health monitoring unavailable: " + error.message;
+
+        status.classList.add("error");
+
+        document.getElementById("overallHealthScore").textContent = "N/A";
+        document.getElementById("overallHealthDetails").textContent =
+            "Unable to retrieve health score.";
+
+        document.getElementById("overallHealthBar").style.width = "0%";
+
+        updateHealthBadge("overallHealthBadge", "NO DATA");
+
+        updateHealthTarget(
+            null,
+            "cloudflareHealthScore",
+            "cloudflareHealthBadge",
+            "cloudflareHealthDetails"
+        );
+
+        updateHealthTarget(
+            null,
+            "googleHealthScore",
+            "googleHealthBadge",
+            "googleHealthDetails"
+        );
+
+        setTableMessage(
+            "networkHealthTableBody",
+            7,
+            "Unable to load network health data."
+        );
+
+        period.textContent = "Health monitoring period unavailable.";
+
+        console.error("Network health monitoring error:", error);
+    }
+}
+
+// --------------------------------------------------
+// Alert history
+// --------------------------------------------------
+
+async function loadAlertHistory() {
+    const status = document.getElementById("alertHistoryStatus");
+    const tableBody = document.getElementById("alertHistoryBody");
+
+    try {
+        const response = await fetch("/monitoring/alerts/history?limit=50");
+
+        if (!response.ok) {
+            throw new Error("Alert History API status: " + response.status);
+        }
+
+        const data = await response.json();
+        const records = data.records || [];
+
+        tableBody.replaceChildren();
+
+        if (!records.length) {
+            setTableMessage(
+                "alertHistoryBody",
+                6,
+                "No alerts recorded yet. Alerts appear when a monitored metric crosses a threshold."
+            );
+
+            status.textContent = "0 saved alerts";
+            return;
+        }
+
+        records.forEach(record => {
+            const row = document.createElement("tr");
+
+            const severity = String(record.severity || "UNKNOWN").toUpperCase();
+
+            const values = [
+                record.timestamp ? new Date(record.timestamp).toLocaleString() : "—",
+                record.metric || "—",
+                severity,
+                Number.isFinite(Number(record.value))
+                    ? Number(record.value).toFixed(1) + "%"
+                    : "—",
+                Number.isFinite(Number(record.threshold))
+                    ? Number(record.threshold).toFixed(1) + "%"
+                    : "—",
+                record.message || "—"
+            ];
+
+            values.forEach((value, index) => {
                 const cell = document.createElement("td");
 
-                cell.colSpan = 6;
-                cell.className = "alert-empty error";
-                cell.textContent =
-                    "Unable to load saved alerts.";
+                if (index === 2) {
+                    cell.appendChild(
+                        createStatusBadge(
+                            value,
+                            severity === "CRITICAL" ? "critical" : "warning"
+                        )
+                    );
+                } else {
+                    cell.textContent = value;
+                }
 
                 row.appendChild(cell);
-                tableBody.appendChild(row);
+            });
 
-                console.error(
-                    "Alert history error:",
-                    error
-                );
-            }
+            tableBody.appendChild(row);
+        });
+
+        status.textContent =
+            records.length + " saved alert" +
+            (records.length === 1 ? "" : "s") +
+            " · refreshed " + new Date().toLocaleTimeString();
+
+    } catch (error) {
+        status.textContent = "Alert history unavailable: " + error.message;
+        status.classList.add("error");
+        setTableMessage("alertHistoryBody", 6, "Unable to load saved alerts.");
+        console.error("Alert history error:", error);
+    }
+}
+
+// --------------------------------------------------
+// SNMP interface monitoring
+// --------------------------------------------------
+
+async function loadSNMP() {
+    const status = document.getElementById("snmpStatus");
+    const tableBody = document.getElementById("snmpInterfaceBody");
+    const systemDetails = document.getElementById("snmpSystemDetails");
+
+    try {
+        const response = await fetch("/monitoring/snmp");
+
+        if (!response.ok) {
+            throw new Error("SNMP API status: " + response.status);
         }
 
-        // --------------------------------------------------
-        // SNMP interface monitoring
-        // --------------------------------------------------
+        const data = await response.json();
 
-        async function loadSNMP() {
-            const status =
-                document.getElementById("snmpStatus");
+        status.textContent =
+            "SNMP " + data.protocol +
+            " · Agent: " + data.target +
+            " · " + data.interface_count + " interfaces discovered";
 
-            const tableBody =
-                document.getElementById("snmpInterfaceBody");
+        status.classList.remove("error");
 
-            const systemDetails =
-                document.getElementById("snmpSystemDetails");
+        systemDetails.textContent =
+            "System: " + data.system_name +
+            " · Uptime: " + data.system_uptime;
 
-            try {
-                const response = await fetch(
-                    "/monitoring/snmp"
-                );
+        tableBody.replaceChildren();
 
-                if (!response.ok) {
-                    throw new Error(
-                        "SNMP API status: " +
-                        response.status
-                    );
-                }
+        if (!data.interfaces || data.interfaces.length === 0) {
+            setTableMessage("snmpInterfaceBody", 6, "No SNMP interfaces found.");
+            return;
+        }
 
-                const data = await response.json();
+        data.interfaces.forEach(item => {
+            const row = document.createElement("tr");
 
-                status.textContent =
-                    "SNMP " +
-                    data.protocol +
-                    " · Agent: " +
-                    data.target +
-                    " · " +
-                    data.interface_count +
-                    " interfaces discovered";
+            const downloadRate = Number(item.download_mbps);
+            const uploadRate = Number(item.upload_mbps);
 
-                status.classList.remove("error");
+            const values = [
+                item.name || "Unknown",
+                item.status || "UNKNOWN",
+                formatBytes(item.bytes_received),
+                formatBytes(item.bytes_sent),
+                Number.isFinite(downloadRate) ? downloadRate.toFixed(3) + " Mbps" : "N/A",
+                Number.isFinite(uploadRate) ? uploadRate.toFixed(3) + " Mbps" : "N/A"
+            ];
 
-                systemDetails.textContent =
-                    "System: " +
-                    data.system_name +
-                    " · Uptime: " +
-                    data.system_uptime;
-
-                tableBody.replaceChildren();
-
-                if (
-                    !data.interfaces ||
-                    data.interfaces.length === 0
-                ) {
-                    const row = document.createElement("tr");
-                    const cell = document.createElement("td");
-
-                    cell.colSpan = 6;
-                    cell.className = "alert-empty";
-                    cell.textContent =
-                        "No SNMP interfaces found.";
-
-                    row.appendChild(cell);
-                    tableBody.appendChild(row);
-
-                    return;
-                }
-
-                data.interfaces.forEach(item => {
-                    const row = document.createElement("tr");
-
-                    const downloadRate =
-                        Number(item.download_mbps);
-
-                    const uploadRate =
-                        Number(item.upload_mbps);
-
-                    const values = [
-                        item.name || "Unknown",
-                        item.status || "UNKNOWN",
-
-                        formatBytes(item.bytes_received),
-                        formatBytes(item.bytes_sent),
-
-                        Number.isFinite(downloadRate)
-                            ? downloadRate.toFixed(3) + " Mbps"
-                            : "N/A",
-
-                        Number.isFinite(uploadRate)
-                            ? uploadRate.toFixed(3) + " Mbps"
-                            : "N/A"
-                    ];
-
-                    values.forEach((value, index) => {
-                        const cell = document.createElement("td");
-
-                        if (index === 1) {
-                            const badge =
-                                document.createElement("span");
-
-                            const interfaceStatus =
-                                String(item.status || "UNKNOWN")
-                                    .toUpperCase();
-
-                            let statusClass = "warning";
-
-                            if (interfaceStatus === "UP") {
-                                statusClass = "up";
-                            } else if (interfaceStatus === "DOWN") {
-                                statusClass = "down";
-                            }
-
-                            badge.className =
-                                "severity " + statusClass;
-
-                            badge.textContent =
-                                interfaceStatus;
-
-                            cell.appendChild(badge);
-
-                        } else {
-                            cell.textContent = value;
-                        }
-
-                        row.appendChild(cell);
-                    });
-
-                    tableBody.appendChild(row);
-                });
-
-            } catch (error) {
-                status.textContent =
-                    "SNMP monitoring unavailable: " +
-                    error.message;
-
-                status.classList.add("error");
-
-                systemDetails.textContent =
-                    "Check the SNMP agent and API configuration.";
-
-                tableBody.replaceChildren();
-
-                const row = document.createElement("tr");
+            values.forEach((value, index) => {
                 const cell = document.createElement("td");
 
-                cell.colSpan = 6;
-                cell.className = "alert-empty error";
+                if (index === 1) {
+                    const interfaceStatus = String(value).toUpperCase();
+                    let statusClass = "warning";
 
-                cell.textContent =
-                    "Unable to load SNMP interface data.";
+                    if (interfaceStatus === "UP") statusClass = "up";
+                    else if (interfaceStatus === "DOWN") statusClass = "down";
+
+                    cell.appendChild(createStatusBadge(interfaceStatus, statusClass));
+                } else {
+                    cell.textContent = value;
+                }
 
                 row.appendChild(cell);
-                tableBody.appendChild(row);
+            });
 
-                console.error(
-                    "SNMP monitoring error:",
-                    error
-                );
-            }
+            tableBody.appendChild(row);
+        });
+
+    } catch (error) {
+        status.textContent = "SNMP monitoring unavailable: " + error.message;
+        status.classList.add("error");
+        systemDetails.textContent = "Check the SNMP agent and API configuration.";
+        setTableMessage("snmpInterfaceBody", 6, "Unable to load SNMP interface data.");
+        console.error("SNMP monitoring error:", error);
+    }
+}
+
+// --------------------------------------------------
+// Multi-device SNMP monitoring
+// --------------------------------------------------
+
+async function loadMultiDeviceSNMP() {
+    const status = document.getElementById("multiSnmpStatus");
+    const deviceBody = document.getElementById("multiSnmpDeviceBody");
+    const interfaceBody = document.getElementById("multiSnmpInterfaceBody");
+
+    try {
+        const response = await fetch("/monitoring/snmp/devices");
+
+        if (!response.ok) {
+            throw new Error("Multi-device SNMP API status: " + response.status);
         }
 
+        const data = await response.json();
+        const devices = data.devices || [];
 
-        // --------------------------------------------------
-        // Multi-device SNMP monitoring
-        // --------------------------------------------------
+        status.textContent =
+            "SNMP " + (data.protocol || "Unknown") +
+            " · Devices: " + (data.device_count || 0) +
+            " · Interfaces: " + (data.total_interfaces || 0) +
+            " · Collection: " + (data.status || "UNKNOWN") +
+            " · Refreshed: " + new Date().toLocaleTimeString();
 
-        async function loadMultiDeviceSNMP() {
-            const status =
-                document.getElementById("multiSnmpStatus");
+        status.classList.toggle("error", data.status === "FAILED");
 
-            const deviceBody =
-                document.getElementById("multiSnmpDeviceBody");
+        deviceBody.replaceChildren();
+        interfaceBody.replaceChildren();
 
-            const interfaceBody =
-                document.getElementById("multiSnmpInterfaceBody");
+        if (devices.length === 0) {
+            setTableMessage(
+                "multiSnmpDeviceBody",
+                4,
+                "No SNMP devices were successfully collected."
+            );
 
-            try {
-                const response = await fetch(
-                    "/monitoring/snmp/devices"
-                );
+            setTableMessage(
+                "multiSnmpInterfaceBody",
+                7,
+                "No interface data available."
+            );
 
-                if (!response.ok) {
-                    throw new Error(
-                        "Multi-device SNMP API status: " +
-                        response.status
-                    );
+            return;
+        }
+
+        let interfaceRowsAdded = 0;
+
+        devices.forEach(device => {
+            const deviceRow = document.createElement("tr");
+
+            const deviceValues = [
+                device.target || "Unknown",
+                device.system_name || "Unknown",
+                device.status || "UNKNOWN",
+                device.interface_count ?? 0
+            ];
+
+            deviceValues.forEach((value, index) => {
+                const cell = document.createElement("td");
+
+                if (index === 2) {
+                    const deviceStatus = String(value).toUpperCase();
+                    let statusClass = "warning";
+
+                    if (deviceStatus === "SUCCESS") statusClass = "up";
+                    else if (deviceStatus === "FAILED") statusClass = "down";
+
+                    cell.appendChild(createStatusBadge(deviceStatus, statusClass));
+                } else {
+                    cell.textContent = value;
                 }
 
-                const data = await response.json();
+                deviceRow.appendChild(cell);
+            });
 
-                const devices = data.devices || [];
+            deviceBody.appendChild(deviceRow);
 
-                status.textContent =
-                    "SNMP " +
-                    (data.protocol || "Unknown") +
-                    " · Devices: " +
-                    (data.device_count || 0) +
-                    " · Interfaces: " +
-                    (data.total_interfaces || 0) +
-                    " · Collection: " +
-                    (data.status || "UNKNOWN") +
-                    " · Refreshed: " +
-                    new Date().toLocaleTimeString();
+            (device.interfaces || []).forEach(item => {
+                const row = document.createElement("tr");
 
-                status.classList.toggle(
-                    "error",
-                    data.status === "FAILED"
-                );
+                const downloadRate = Number(item.download_mbps);
+                const uploadRate = Number(item.upload_mbps);
 
-                deviceBody.replaceChildren();
-                interfaceBody.replaceChildren();
+                const values = [
+                    device.target || "Unknown",
+                    item.name || "Unknown",
+                    item.status || "UNKNOWN",
+                    formatBytes(item.bytes_received),
+                    formatBytes(item.bytes_sent),
+                    Number.isFinite(downloadRate) ? downloadRate.toFixed(3) + " Mbps" : "N/A",
+                    Number.isFinite(uploadRate) ? uploadRate.toFixed(3) + " Mbps" : "N/A"
+                ];
 
-                if (devices.length === 0) {
-                    const row = document.createElement("tr");
+                values.forEach((value, index) => {
                     const cell = document.createElement("td");
 
-                    cell.colSpan = 4;
-                    cell.className = "alert-empty";
-                    cell.textContent =
-                        "No SNMP devices were successfully collected.";
+                    if (index === 2) {
+                        const interfaceStatus = String(value).toUpperCase();
+                        let statusClass = "warning";
+
+                        if (interfaceStatus === "UP") statusClass = "up";
+                        else if (interfaceStatus === "DOWN") statusClass = "down";
+
+                        cell.appendChild(createStatusBadge(interfaceStatus, statusClass));
+                    } else {
+                        cell.textContent = value;
+                    }
 
                     row.appendChild(cell);
-                    deviceBody.appendChild(row);
-
-                    const interfaceRow =
-                        document.createElement("tr");
-
-                    const interfaceCell =
-                        document.createElement("td");
-
-                    interfaceCell.colSpan = 7;
-                    interfaceCell.className = "alert-empty";
-                    interfaceCell.textContent =
-                        "No interface data available.";
-
-                    interfaceRow.appendChild(interfaceCell);
-                    interfaceBody.appendChild(interfaceRow);
-
-                    return;
-                }
-
-                let interfaceRowsAdded = 0;
-
-                devices.forEach(device => {
-                    // Device summary row
-
-                    const deviceRow =
-                        document.createElement("tr");
-
-                    const deviceValues = [
-                        device.target || "Unknown",
-                        device.system_name || "Unknown",
-                        device.status || "UNKNOWN",
-                        device.interface_count ?? 0
-                    ];
-
-                    deviceValues.forEach((value, index) => {
-                        const cell =
-                            document.createElement("td");
-
-                        if (index === 2) {
-                            const badge =
-                                document.createElement("span");
-
-                            const deviceStatus =
-                                String(value).toUpperCase();
-
-                            let statusClass = "warning";
-
-                            if (deviceStatus === "SUCCESS") {
-                                statusClass = "up";
-                            } else if (
-                                deviceStatus === "FAILED"
-                            ) {
-                                statusClass = "down";
-                            }
-
-                            badge.className =
-                                "severity " + statusClass;
-
-                            badge.textContent = deviceStatus;
-
-                            cell.appendChild(badge);
-
-                        } else {
-                            cell.textContent = value;
-                        }
-
-                        deviceRow.appendChild(cell);
-                    });
-
-                    deviceBody.appendChild(deviceRow);
-
-                    // Interface rows
-
-                    const interfaces =
-                        device.interfaces || [];
-
-                    interfaces.forEach(item => {
-                        const row =
-                            document.createElement("tr");
-
-                        const downloadRate =
-                            Number(item.download_mbps);
-
-                        const uploadRate =
-                            Number(item.upload_mbps);
-
-                        const values = [
-                            device.target || "Unknown",
-                            item.name || "Unknown",
-                            item.status || "UNKNOWN",
-                            formatBytes(item.bytes_received),
-                            formatBytes(item.bytes_sent),
-
-                            Number.isFinite(downloadRate)
-                                ? downloadRate.toFixed(3) +
-                                  " Mbps"
-                                : "N/A",
-
-                            Number.isFinite(uploadRate)
-                                ? uploadRate.toFixed(3) +
-                                  " Mbps"
-                                : "N/A"
-                        ];
-
-                        values.forEach((value, index) => {
-                            const cell =
-                                document.createElement("td");
-
-                            if (index === 2) {
-                                const badge =
-                                    document.createElement("span");
-
-                                const interfaceStatus =
-                                    String(value).toUpperCase();
-
-                                let statusClass = "warning";
-
-                                if (
-                                    interfaceStatus === "UP"
-                                ) {
-                                    statusClass = "up";
-                                } else if (
-                                    interfaceStatus === "DOWN"
-                                ) {
-                                    statusClass = "down";
-                                }
-
-                                badge.className =
-                                    "severity " + statusClass;
-
-                                badge.textContent =
-                                    interfaceStatus;
-
-                                cell.appendChild(badge);
-
-                            } else {
-                                cell.textContent = value;
-                            }
-
-                            row.appendChild(cell);
-                        });
-
-                        interfaceBody.appendChild(row);
-                        interfaceRowsAdded++;
-                    });
                 });
 
-                if (interfaceRowsAdded === 0) {
-                    const row = document.createElement("tr");
-                    const cell = document.createElement("td");
+                interfaceBody.appendChild(row);
+                interfaceRowsAdded++;
+            });
+        });
 
-                    cell.colSpan = 7;
-                    cell.className = "alert-empty";
-                    cell.textContent =
-                        "No interfaces returned by the devices.";
-
-                    row.appendChild(cell);
-                    interfaceBody.appendChild(row);
-                }
-
-                if (data.errors && data.errors.length > 0) {
-                    status.textContent +=
-                        " · Device errors: " +
-                        data.errors.length;
-                }
-
-            } catch (error) {
-                status.textContent =
-                    "Multi-device SNMP unavailable: " +
-                    error.message;
-
-                status.classList.add("error");
-
-                deviceBody.replaceChildren();
-                interfaceBody.replaceChildren();
-
-                const deviceRow =
-                    document.createElement("tr");
-
-                const deviceCell =
-                    document.createElement("td");
-
-                deviceCell.colSpan = 4;
-                deviceCell.className =
-                    "alert-empty error";
-
-                deviceCell.textContent =
-                    "Unable to load SNMP devices.";
-
-                deviceRow.appendChild(deviceCell);
-                deviceBody.appendChild(deviceRow);
-
-                const interfaceRow =
-                    document.createElement("tr");
-
-                const interfaceCell =
-                    document.createElement("td");
-
-                interfaceCell.colSpan = 7;
-                interfaceCell.className =
-                    "alert-empty error";
-
-                interfaceCell.textContent =
-                    "Unable to load interface data.";
-
-                interfaceRow.appendChild(interfaceCell);
-                interfaceBody.appendChild(interfaceRow);
-
-                console.error(
-                    "Multi-device SNMP error:",
-                    error
-                );
-            }
+        if (interfaceRowsAdded === 0) {
+            setTableMessage(
+                "multiSnmpInterfaceBody",
+                7,
+                "No interfaces returned by the devices."
+            );
         }
 
-        // --------------------------------------------------
-        // Initial dashboard loading
-        // --------------------------------------------------
+        if (data.errors && data.errors.length > 0) {
+            status.textContent += " · Device errors: " + data.errors.length;
+        }
 
-        loadDashboard();
-        loadTraffic();
-        loadHistory();
-        loadAlertHistory();
-        loadSNMP();
-        loadMultiDeviceSNMP();
+    } catch (error) {
+        status.textContent = "Multi-device SNMP unavailable: " + error.message;
+        status.classList.add("error");
 
-        // --------------------------------------------------
-        // Automatic refresh
-        // --------------------------------------------------
+        setTableMessage("multiSnmpDeviceBody", 4, "Unable to load SNMP devices.");
+        setTableMessage("multiSnmpInterfaceBody", 7, "Unable to load interface data.");
 
-        setInterval(loadDashboard, 5000);
-        setInterval(loadTraffic, 5000);
-        setInterval(loadHistory, 30000);
-        setInterval(loadAlertHistory, 30000);
-        setInterval(loadSNMP, 10000);
-        setInterval(loadMultiDeviceSNMP, 10000);
+        console.error("Multi-device SNMP error:", error);
+    }
+}
 
-        window.addEventListener("resize", loadHistory);
+// --------------------------------------------------
+// Initial dashboard loading
+// --------------------------------------------------
 
-    </script>
+ // --------------------------------------------------
+ // Network Incident Monitoring
+ // --------------------------------------------------
+
+async function loadNetworkIncidents() {
+    const status = document.getElementById("incidentStatus");
+    const openBody = document.getElementById("openIncidentBody");
+    const historyBody = document.getElementById("incidentHistoryBody");
+
+    try {
+        const [openResponse, historyResponse] = await Promise.all([
+            fetch("/monitoring/network/incidents/open"),
+            fetch("/monitoring/network/incidents/history?limit=100")
+        ]);
+
+        if (!openResponse.ok) {
+            throw new Error("Open incidents API status: " + openResponse.status);
+        }
+
+        if (!historyResponse.ok) {
+            throw new Error("Incident history API status: " + historyResponse.status);
+        }
+
+        const openData = await openResponse.json();
+        const historyData = await historyResponse.json();
+
+        const openRecords = openData.records || [];
+        const historyRecords = historyData.records || [];
+
+        // -----------------------------
+        // Open incidents table
+        // -----------------------------
+
+        openBody.replaceChildren();
+
+        if (openRecords.length === 0) {
+            setTableMessage(
+                "openIncidentBody",
+                8,
+                "No open network incidents. Your monitored targets are currently healthy."
+            );
+        } else {
+            openRecords.forEach(incident => {
+                const row = document.createElement("tr");
+
+                const detected = incident.timestamp
+                    ? new Date(incident.timestamp).toLocaleString()
+                    : "—";
+
+                const severity = String(
+                    incident.severity || "UNKNOWN"
+                ).toUpperCase();
+
+                const values = [
+                    detected,
+                    incident.incident_type || "UNKNOWN",
+                    severity,
+                    (incident.target_name || "Unknown") +
+                        " (" + (incident.ip_address || "—") + ")",
+                    incident.description || "—",
+                    incident.occurrence_count ?? 1,
+                    incident.status || "OPEN"
+                ];
+
+                values.forEach((value, index) => {
+                    const cell = document.createElement("td");
+
+                    if (index === 2) {
+                        const severityClass =
+                            severity === "CRITICAL"
+                                ? "critical"
+                                : "warning";
+
+                        cell.appendChild(
+                            createStatusBadge(value, severityClass)
+                        );
+                    } else if (index === 6) {
+                        cell.appendChild(
+                            createStatusBadge(value, "down")
+                        );
+                    } else {
+                        cell.textContent = value;
+                    }
+
+                    row.appendChild(cell);
+                });
+
+                // Resolve button
+                const actionCell = document.createElement("td");
+                const resolveButton = document.createElement("button");
+
+                resolveButton.className = "incident-button resolve";
+                resolveButton.textContent = "Resolve";
+
+                resolveButton.addEventListener("click", () => {
+                    resolveNetworkIncident(incident.id);
+                });
+
+                actionCell.appendChild(resolveButton);
+                row.appendChild(actionCell);
+
+                openBody.appendChild(row);
+            });
+        }
+
+        // -----------------------------
+        // Incident history table
+        // -----------------------------
+
+        historyBody.replaceChildren();
+
+        if (historyRecords.length === 0) {
+            setTableMessage(
+                "incidentHistoryBody",
+                9,
+                "No network incidents have been recorded yet."
+            );
+        } else {
+            historyRecords.forEach(incident => {
+                const row = document.createElement("tr");
+
+                const severity = String(
+                    incident.severity || "UNKNOWN"
+                ).toUpperCase();
+
+                const incidentStatus = String(
+                    incident.status || "OPEN"
+                ).toUpperCase();
+
+                const values = [
+                    incident.timestamp
+                        ? new Date(incident.timestamp).toLocaleString()
+                        : "—",
+                    incident.incident_type || "UNKNOWN",
+                    severity,
+                    incident.target_name || "Unknown",
+                    incident.ip_address || "—",
+                    incident.description || "—",
+                    incident.occurrence_count ?? 1,
+                    incidentStatus,
+                    incident.resolved_at
+                        ? new Date(incident.resolved_at).toLocaleString()
+                        : "—"
+                ];
+
+                values.forEach((value, index) => {
+                    const cell = document.createElement("td");
+
+                    if (index === 2) {
+                        cell.appendChild(
+                            createStatusBadge(
+                                value,
+                                severity === "CRITICAL"
+                                    ? "critical"
+                                    : "warning"
+                            )
+                        );
+                    } else if (index === 7) {
+                        const statusClass =
+                            incidentStatus === "RESOLVED"
+                                ? "up"
+                                : "down";
+
+                        cell.appendChild(
+                            createStatusBadge(value, statusClass)
+                        );
+                    } else if (index === 5) {
+                        cell.className = "incident-description";
+                        cell.textContent = value;
+                    } else {
+                        cell.textContent = value;
+                    }
+
+                    row.appendChild(cell);
+                });
+
+                historyBody.appendChild(row);
+            });
+        }
+
+        status.textContent =
+            "Open incidents: " + openRecords.length +
+            " · Total incidents: " + historyRecords.length +
+            " · Updated: " + new Date().toLocaleTimeString();
+
+        status.classList.remove("error");
+
+    } catch (error) {
+        status.textContent =
+            "Incident monitoring unavailable: " + error.message;
+
+        status.classList.add("error");
+
+        setTableMessage(
+            "openIncidentBody",
+            8,
+            "Unable to load open incidents."
+        );
+
+        setTableMessage(
+            "incidentHistoryBody",
+            9,
+            "Unable to load incident history."
+        );
+
+        console.error("Incident monitoring error:", error);
+    }
+}
+
+
+// --------------------------------------------------
+// Resolve network incident
+// --------------------------------------------------
+
+async function resolveNetworkIncident(incidentId) {
+    if (!incidentId) {
+        alert("Incident ID is missing.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you sure you want to mark this incident as RESOLVED?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "/monitoring/network/incidents/" +
+            encodeURIComponent(incidentId) +
+            "/status?status=RESOLVED",
+            {
+                method: "PATCH"
+            }
+        );
+
+        if (!response.ok) {
+            const errorText = await response.text();
+
+            throw new Error(
+                "Resolve API status: " +
+                response.status +
+                " " +
+                errorText
+            );
+        }
+
+        alert("Incident marked as resolved.");
+
+        await loadNetworkIncidents();
+
+    } catch (error) {
+        alert("Unable to resolve incident: " + error.message);
+        console.error("Resolve incident error:", error);
+    }
+}
+
+loadDashboard();
+loadTraffic();
+loadHistory();
+loadNetworkMonitoring();
+loadNetworkAvailability();
+loadNetworkHealth();
+loadAlertHistory();
+loadSNMP();
+loadMultiDeviceSNMP();
+loadNetworkIncidents();
+// --------------------------------------------------
+// Automatic refresh
+// --------------------------------------------------
+
+setInterval(loadDashboard, 5000);
+setInterval(loadTraffic, 5000);
+setInterval(loadHistory, 30000);
+setInterval(loadNetworkMonitoring, 30000);
+setInterval(loadNetworkAvailability, 30000);
+setInterval(loadNetworkHealth, 30000);
+setInterval(loadAlertHistory, 30000);
+setInterval(loadSNMP, 10000);
+setInterval(loadMultiDeviceSNMP, 10000);
+setInterval(loadNetworkIncidents, 30000);
+window.addEventListener("resize", () => {
+    loadHistory();
+    loadNetworkMonitoring();
+});
+
+</script>
 
 </body>
 </html>
