@@ -277,3 +277,18 @@ This project is being developed incrementally as a practical network engineering
 B.Tech in Electronics and Communication Engineering
 
 GitHub: [Chandualamand](https://github.com/Chandualamand)
+
+
+## Packet Tracer Lab
+
+Download the Cisco Packet Tracer enterprise network lab:
+
+[Download Network Cloud Intelligence Packet Tracer Lab](docs/network-cloud-intelligence.pkt)
+
+The lab includes:
+- Two Cisco 1941 routers
+- Two Cisco 2960 switches
+- Four PCs and one server
+- Two LANs connected through a point-to-point router link
+- OSPF routing in Area 0
+- End-to-end connectivity verification
