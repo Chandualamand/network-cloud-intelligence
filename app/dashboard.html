@@ -1,105 +1,127 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Network & Cloud Intelligence</title>
-
     <style>
-        .progress {
-            width: 100%;
-            height: 12px;
-            background: #e2e8f0;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 15px;
-        }
-
-        .progress-bar {
-            width: 0%;
-            height: 100%;
-            background: #2563eb;
-            border-radius: 10px;
-            transition: width 0.5s ease;
-        }
-
-        .progress-bar.warning {
-            background: #f59e0b;
-        }
-
-        .progress-bar.critical {
-            background: #dc2626;
-        }
-
+        * { box-sizing: border-box; }
         body {
             margin: 0;
             font-family: Arial, sans-serif;
             background: #f1f5f9;
             color: #172033;
         }
-
-        header {
-            background: #102a43;
-            color: white;
-            padding: 24px;
-        }
-        header h1 {
-            margin: 0 0 8px;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 25px auto;
-            padding: 0 20px;
-        }
-        .status {
-            margin-bottom: 20px;
-         color: #475569;
-        }
-
+        header { background: #102a43; color: white; padding: 24px; }
+        header h1 { margin: 0 0 8px; font-size: 26px; }
+        header p { margin: 0; color: #cbd5e1; }
+        main { max-width: 1100px; margin: 25px auto; padding: 0 20px; }
+        .status { margin-bottom: 20px; color: #475569; font-size: 14px; }
         .cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 18px;
         }
-
         .card {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
+            background: white; padding: 22px; border-radius: 12px;
             box-shadow: 0 3px 12px #00000010;
         }
-
-        .card h2 {
-            font-size: 16px;
-            color: #64748b;
-            margin-top: 0;
+        .card h2 { font-size: 16px; color: #64748b; margin-top: 0; }
+        .value { font-size: 32px; font-weight: bold; margin: 12px 0; overflow-wrap: anywhere; }
+        .details { color: #64748b; font-size: 14px; }
+        .progress {
+            width: 100%; height: 12px; background: #e2e8f0;
+            border-radius: 10px; overflow: hidden; margin-top: 15px;
         }
-
-        .value {
-            font-size: 32px;
+        .progress-bar {
+            width: 0%; height: 100%; background: #2563eb;
+            border-radius: 10px; transition: width 0.5s ease;
+        }
+        .progress-bar.warning { background: #f59e0b; }
+        .progress-bar.critical { background: #dc2626; }
+        .charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+        .chart-card {
+            background: white; padding: 20px; border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010; min-width: 0;
+        }
+        .chart-card h2 { margin: 0 0 6px; font-size: 17px; color: #334155; }
+        .chart-card p { margin: 0 0 14px; font-size: 13px; color: #64748b; }
+        canvas { display: block; width: 100%; height: 220px; }
+        .chart-note { margin-top: 10px; font-size: 12px; color: #64748b; }
+        footer { margin-top: 25px; color: #64748b; font-size: 13px; line-height: 1.8; }
+        .error { color: #dc2626; }
+    
+        .alert-section {
+            margin-top: 22px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+            min-width: 0;
+        }
+        .alert-section h2 {
+            margin: 0 0 6px;
+            font-size: 17px;
+            color: #334155;
+        }
+        .alert-section p {
+            margin: 0 0 14px;
+            font-size: 13px;
+            color: #64748b;
+        }
+        .alert-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        .alert-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 720px;
+        }
+        .alert-table th, .alert-table td {
+            padding: 11px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            vertical-align: top;
+        }
+        .alert-table th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+        }
+        .severity {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
             font-weight: bold;
-            margin: 12px 0;
         }
-
-        .details {
-            color: #64748b;
-            font-size: 14px;
+        .severity.warning {
+            background: #fef3c7;
+            color: #92400e;
         }
-
-        footer {
-            margin-top: 25px;
+        .severity.critical {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .alert-empty, .alert-note {
             color: #64748b;
             font-size: 13px;
+            padding: 12px 0;
         }
+
     </style>
 </head>
-
 <body>
     <header>
         <h1>Network & Cloud Intelligence</h1>
-        <div>Infrastructure Monitoring Dashboard</div>
+        <p>Infrastructure Monitoring Dashboard</p>
     </header>
 
     <main>
@@ -110,906 +132,470 @@
                 <h2>CPU Usage</h2>
                 <div class="value" id="cpu">--%</div>
                 <div class="details">Processor utilization</div>
+                <div class="progress"><div class="progress-bar" id="cpuBar"></div></div>
             </div>
-
             <div class="card">
                 <h2>Memory Usage</h2>
                 <div class="value" id="memory">--%</div>
                 <div class="details">RAM utilization</div>
+                <div class="progress"><div class="progress-bar" id="memoryBar"></div></div>
             </div>
-
             <div class="card">
                 <h2>Disk Usage</h2>
                 <div class="value" id="disk">--%</div>
                 <div class="details">Root disk utilization</div>
+                <div class="progress"><div class="progress-bar" id="diskBar"></div></div>
             </div>
-
             <div class="card">
                 <h2>Network Interfaces</h2>
                 <div class="value" id="interfaces">--</div>
-                <div class="details" id="interfaceDetails">
-                    Interfaces UP / DOWN
-                </div>
+                <div class="details" id="interfaceDetails">Interfaces UP / DOWN</div>
             </div>
-
-            <div class="card">
-                <h2>Data Sent</h2>
-                <div class="value" id="sent">--</div>
-                <div class="details">Total transmitted data</div>
-            </div>
-
-            <div class="card">
-                <h2>Data Received</h2>
-                <div class="value" id="received">--</div>
-                <div class="details">Total received data</div>
-            </div>
-        </section>
-
-        <footer>
-            <div id="updated">Last update: --</div>
-            <div>Refresh interval: 5 seconds</div>
-        </footer>
-    </main>
-
-    <script>
-        function formatBytes(bytes) {
-            const units = ["B", "KB", "MB", "GB", "TB"];
-            let value = bytes;
-            let index = 0;
-
-            while (value >= 1024 && index < units.length - 1) {
-                value = value / 1024;
-                index++;
-            }
-
-            return value.toFixed(2) + " " + units[index];
-        }
-
-        async function loadDashboard() {
-            const status = document.getElementById("status");
-
-            try {
-                const response = await fetch("/monitoring/overview");
-
-                if (!response.ok) {
-                    throw new Error("API returned status " + response.status);
-                }
-
-                const data = await response.json();
-
-                document.getElementById("cpu").textContent =
-                    data.resource_usage.cpu_percent + "%";
-
-                document.getElementById("memory").textContent =
-                    data.resource_usage.memory_percent + "%";
-
-                document.getElementById("disk").textContent =
-                    data.resource_usage.disk_percent + "%";
-
-                document.getElementById("interfaces").textContent =
-                    data.network.interfaces_up + " / " +
-                    data.network.interfaces_down;
-
-                document.getElementById("interfaceDetails").textContent =
-                    "UP / DOWN (Total: " +
-                    data.network.interfaces_total + ")";
-
-                document.getElementById("sent").textContent =
-                    formatBytes(data.network.total_bytes_sent);
-
-                document.getElementById("received").textContent =
-                    formatBytes(data.network.total_bytes_received);
-
-                document.getElementById("updated").textContent =
-                    "Last update: " + new Date().toLocaleTimeString();
-
-                status.textContent =
-                    data.system.hostname + " | " +
-                    datacd ~/network-cloud-intelligence
-nano app/dashboard.html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Network & Cloud Intelligence</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #172033;
-        }
-
-        header {
-            background: #102a43;
-            color: white;
-            padding: 24px;
-        }
-
-        header h1 {
-            margin: 0 0 8px;
-            font-size: 26px;
-        }
-
-        header p {
-            margin: 0;
-            color: #cbd5e1;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 25px auto;
-            padding: 0 20px;
-        }
-
-        .status {
-            margin-bottom: 20px;
-            color: #475569;
-            font-size: 14px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(220px, 1fr)
-            );
-            gap: 18px;
-        }
-
-        .card {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px #00000010;
-        }
-
-        .card h2 {
-            font-size: 16px;
-            color: #64748b;
-            margin-top: 0;
-        }
-
-        .value {
-            font-size: 32px;
-            font-weight: bold;
-            margin: 12px 0;
-        }
-
-        .details {
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .progress {
-            width: 100%;
-            height: 12px;
-            background: #e2e8f0;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 15px;
-        }
-
-        .progress-bar {
-            width: 0%;
-            height: 100%;
-            background: #2563eb;
-            border-radius: 10px;
-            transition: width 0.5s ease;
-        }
-
-        .progress-bar.warning {
-            background: #f59e0b;
-        }
-
-        .progress-bar.critical {
-            background: #dc2626;
-        }
-
-        footer {
-            margin-top: 25px;
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        .error {
-            color: #dc2626;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <h1>Network & Cloud Intelligence</h1>
-        <p>Infrastructure Monitoring Dashboard</p>
-    </header>
-
-    <main>
-
-        <div class="status" id="status">
-            Loading monitoring data...
-        </div>
-
-        <section class="cards">
-
-            <!-- CPU CARD -->
-            <div class="card">
-                <h2>CPU Usage</h2>
-
-                <div class="value" id="cpu">--%</div>
-
-                <div class="details">
-                    Processor utilization
-                </div>
-
-                <div class="progress">
-                    <div class="progress-bar" id="cpuBar"></div>
-                </div>
-            </div>
-
-            <!-- MEMORY CARD -->
-            <div class="card">
-                <h2>Memory Usage</h2>
-
-                <div class="value" id="memory">--%</div>
-
-                <div class="details">
-                    RAM utilization
-                </div>
-
-                <div class="progress">
-                    <div class="progress-bar" id="memoryBar"></div>
-                </div>
-            </div>
-
-            <!-- DISK CARD -->
-            <div class="card">
-                <h2>Disk Usage</h2>
-
-                <div class="value" id="disk">--%</div>
-
-                <div class="details">
-                    Root disk utilization
-                </div>
-
-                <div class="progress">
-                    <div class="progress-bar" id="diskBar"></div>
-                </div>
-            </div>
-
-            <!-- NETWORK INTERFACES -->
-            <div class="card">
-                <h2>Network Interfaces</h2>
-
-                <div class="value" id="interfaces">--</div>
-
-                <div class="details" id="interfaceDetails">
-                    Interfaces UP / DOWN
-                </div>
-            </div>
-
-            <!-- DATA SENT -->
-            <div class="card">
-                <h2>Data Sent</h2>
-
-                <div class="value" id="sent">--</div>
-
-                <div class="details">
-                    Total transmitted data
-                </div>
-            </div>
-
-            <!-- DATA RECEIVED -->
-            <div class="card">
-                <h2>Data Received</h2>
-
-                <div class="value" id="received">--</div>
-
-                <div class="details">
-                    Total received data
-                </div>
-            </div>
-
-        </section>
-
-        <footer>
-            <div id="updated">Last update: --</div>
-            <div>Automatic refresh: 5 seconds</div>
-        </footer>
-
-    </main>
-
-    <script>
-
-        // Convert bytes into readable units
-        function formatBytes(bytes) {
-            const units = ["B", "KB", "MB", "GB", "TB"];
-
-            let value = bytes;
-            let index = 0;
-
-            while (
-                value >= 1024 &&
-                index < units.length - 1
-            ) {
-                value = value / 1024;
-                index++;
-            }
-
-            return value.toFixed(2) + " " + units[index];
-        }
-
-
-        // Update progress bar and color
-        function updateBar(barId, value) {
-            const bar = document.getElementById(barId);
-
-            const percentage = Math.max(
-                0,
-                Math.min(100, value)
-            );
-
-            bar.style.width = percentage + "%";
-
-            bar.classList.remove(
-                "warning",
-                "critical"
-            );
-
-            if (percentage >= 90) {
-                bar.classList.add("critical");
-            } else if (percentage >= 75) {
-                bar.classList.add("warning");
-            }
-        }
-
-
-        // Get monitoring data from FastAPI
-        async function loadDashboard() {
-            const status = document.getElementById("status");
-
-            try {
-                const response = await fetch(
-                    "/monitoring/overview"
-                );
-
-                if (!response.ok) {
-                    throw new Error(
-                        "API returned status " + response.status
-                    );
-                }
-
-                const data = await response.json();
-
-
-                // CPU usage
-                const cpu = data.resource_usage.cpu_percent;
-
-                document.getElementById("cpu").textContent =
-                    cpu + "%";
-
-                updateBar("cpuBar", cpu);
-
-
-                // Memory usage
-                const memory =
-                    data.resource_usage.memory_percent;
-
-                document.getElementById("memory").textContent =
-                    memory + "%";
-
-                updateBar("memoryBar", memory);
-
-
-                // Disk usage
-                const disk =
-                    data.resource_usage.disk_percent;
-
-                document.getElementById("disk").textContent =
-                    disk + "%";
-
-                updateBar("diskBar", disk);
-
-
-                // Network interfaces
-                document.getElementById("interfaces").textContent =
-                    data.network.interfaces_up +
-                    " / " +
-                    data.network.interfaces_down;
-
-                document.getElementById(
-                    "interfaceDetails"
-                ).textContent =
-                    "UP / DOWN (Total: " +
-                    data.network.interfaces_total +
-                    ")";
-
-
-                // Total data sent
-                document.getElementById("sent").textContent =
-                    formatBytes(
-                        data.network.total_bytes_sent
-                    );
-
-
-                // Total data received
-                document.getElementById("received").textContent =
-                    formatBytes(
-                        data.network.total_bytes_received
-                    );
-
-
-                // System information
-                status.textContent =
-                    data.system.hostname +
-                    " | " +
-                    data.system.operating_system;
-
-                status.classList.remove("error");
-
-
-                // Last update time
-                document.getElementById("updated").textContent =
-                    "Last update: " +
-                    new Date().toLocaleTimeString();
-
-            } catch (error) {
-                status.textContent =
-                    "Unable to load monitoring data: " +
-                    error.message;
-
-                status.classList.add("error");
-
-                console.error(error);
-            }
-        }
-
-
-        // Load data immediately
-        loadDashboard();
-
-
-        // Refresh every 5 seconds
-        setInterval(loadDashboard, 5000);
-
-    </script>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Network & Cloud Intelligence</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #172033;
-        }
-
-        header {
-            background: #102a43;
-            color: white;
-            padding: 24px;
-        }
-
-        header h1 {
-            margin: 0 0 8px;
-            font-size: 26px;
-        }
-
-        header p {
-            margin: 0;
-            color: #cbd5e1;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 25px auto;
-            padding: 0 20px;
-        }
-
-        .status {
-            margin-bottom: 20px;
-            color: #475569;
-            font-size: 14px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(220px, 1fr)
-            );
-            gap: 18px;
-        }
-
-        .card {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px #00000010;
-        }
-
-        .card h2 {
-            font-size: 16px;
-            color: #64748b;
-            margin-top: 0;
-        }
-
-        .value {
-            font-size: 32px;
-            font-weight: bold;
-            margin: 12px 0;
-            overflow-wrap: anywhere;
-        }
-
-        .details {
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .progress {
-            width: 100%;
-            height: 12px;
-            background: #e2e8f0;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 15px;
-        }
-
-        .progress-bar {
-            width: 0%;
-            height: 100%;
-            background: #2563eb;
-            border-radius: 10px;
-            transition: width 0.5s ease;
-        }
-
-        .progress-bar.warning {
-            background: #f59e0b;
-        }
-
-        .progress-bar.critical {
-            background: #dc2626;
-        }
-
-        footer {
-            margin-top: 25px;
-            color: #64748b;
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        .error {
-            color: #dc2626;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <h1>Network & Cloud Intelligence</h1>
-        <p>Infrastructure Monitoring Dashboard</p>
-    </header>
-
-    <main>
-
-        <div class="status" id="status">
-            Loading monitoring data...
-        </div>
-
-        <section class="cards">
-
-            <!-- CPU -->
-            <div class="card">
-                <h2>CPU Usage</h2>
-                <div class="value" id="cpu">--%</div>
-                <div class="details">Processor utilization</div>
-
-                <div class="progress">
-                    <div class="progress-bar" id="cpuBar"></div>
-                </div>
-            </div>
-
-            <!-- MEMORY -->
-            <div class="card">
-                <h2>Memory Usage</h2>
-                <div class="value" id="memory">--%</div>
-                <div class="details">RAM utilization</div>
-
-                <div class="progress">
-                    <div class="progress-bar" id="memoryBar"></div>
-                </div>
-            </div>
-
-            <!-- DISK -->
-            <div class="card">
-                <h2>Disk Usage</h2>
-                <div class="value" id="disk">--%</div>
-                <div class="details">Root disk utilization</div>
-
-                <div class="progress">
-                    <div class="progress-bar" id="diskBar"></div>
-                </div>
-            </div>
-
-            <!-- NETWORK INTERFACES -->
-            <div class="card">
-                <h2>Network Interfaces</h2>
-                <div class="value" id="interfaces">--</div>
-                <div class="details" id="interfaceDetails">
-                    Interfaces UP / DOWN
-                </div>
-            </div>
-
-            <!-- DATA SENT -->
             <div class="card">
                 <h2>Total Data Sent</h2>
                 <div class="value" id="sent">--</div>
                 <div class="details">Cumulative transmitted data</div>
             </div>
-
-            <!-- DATA RECEIVED -->
             <div class="card">
                 <h2>Total Data Received</h2>
                 <div class="value" id="received">--</div>
                 <div class="details">Cumulative received data</div>
             </div>
-
-            <!-- UPLOAD SPEED -->
             <div class="card">
                 <h2>Upload Speed</h2>
                 <div class="value" id="uploadSpeed">-- Mbps</div>
-                <div class="details">Sampled transmission rate</div>
+                <div class="details">Current sampled transmission rate</div>
             </div>
-
-            <!-- DOWNLOAD SPEED -->
             <div class="card">
                 <h2>Download Speed</h2>
                 <div class="value" id="downloadSpeed">-- Mbps</div>
-                <div class="details">Sampled reception rate</div>
+                <div class="details">Current sampled reception rate</div>
             </div>
+        </section>
 
+        <section class="charts">
+            <div class="chart-card">
+                <h2>CPU History</h2>
+                <p>Saved samples · CPU utilization (%)</p>
+                <canvas id="cpuChart" aria-label="CPU history chart"></canvas>
+                <div class="chart-note" id="cpuChartNote">Loading history...</div>
+            </div>
+            <div class="chart-card">
+                <h2>Memory History</h2>
+                <p>Saved samples · RAM utilization (%)</p>
+                <canvas id="memoryChart" aria-label="Memory history chart"></canvas>
+                <div class="chart-note" id="memoryChartNote">Loading history...</div>
+            </div>
+            <div class="chart-card">
+                <h2>Disk History</h2>
+                <p>Saved samples · Disk utilization (%)</p>
+                <canvas id="diskChart" aria-label="Disk history chart"></canvas>
+                <div class="chart-note" id="diskChartNote">Loading history...</div>
+            </div>
+            <div class="chart-card">
+                <h2>Network Traffic History</h2>
+                <p>Calculated from saved byte-counter differences · Mbps</p>
+                <canvas id="trafficChart" aria-label="Network traffic history chart"></canvas>
+                <div class="chart-note" id="trafficChartNote">Loading history...</div>
+            </div>
+        </section>
+
+
+        <section class="alert-section">
+            <h2>Alert History</h2>
+            <p>Saved CPU, memory and disk threshold alerts · newest first</p>
+            <div id="alertHistoryStatus" class="alert-note">Loading alert history...</div>
+            <div class="alert-table-wrap">
+                <table class="alert-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Metric</th>
+                            <th>Severity</th>
+                            <th>Value</th>
+                            <th>Threshold</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alertHistoryBody">
+                        <tr><td colspan="6" class="alert-empty">Loading alerts...</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <footer>
             <div id="updated">Last update: --</div>
-            <div>Dashboard refresh: 5 seconds</div>
+            <div>Dashboard refresh: 5 seconds · History collection: approximately every 30 seconds</div>
+            <div>Metrics shown are from the system running this application, not yet from Packet Tracer routers/switches.</div>
         </footer>
-
     </main>
 
     <script>
-
-        // Convert bytes into readable units
         function formatBytes(bytes) {
             const units = ["B", "KB", "MB", "GB", "TB"];
-
-            let value = bytes;
+            let value = Number(bytes) || 0;
             let index = 0;
-
-            while (
-                value >= 1024 &&
-                index < units.length - 1
-            ) {
-                value = value / 1024;
+            while (value >= 1024 && index < units.length - 1) {
+                value /= 1024;
                 index++;
             }
-
             return value.toFixed(2) + " " + units[index];
         }
 
-
-        // Update resource progress bars
         function updateBar(barId, value) {
             const bar = document.getElementById(barId);
-
-            const percentage = Math.max(
-                0,
-                Math.min(100, value)
-            );
-
+            const percentage = Math.max(0, Math.min(100, Number(value) || 0));
             bar.style.width = percentage + "%";
-
-            bar.classList.remove(
-                "warning",
-                "critical"
-            );
-
-            if (percentage >= 90) {
-                bar.classList.add("critical");
-            } else if (percentage >= 75) {
-                bar.classList.add("warning");
-            }
+            bar.classList.remove("warning", "critical");
+            if (percentage >= 90) bar.classList.add("critical");
+            else if (percentage >= 75) bar.classList.add("warning");
         }
 
-
-        // Load server and network overview
         async function loadDashboard() {
             const status = document.getElementById("status");
-
             try {
-                const response = await fetch(
-                    "/monitoring/overview"
-                );
-
-                if (!response.ok) {
-                    throw new Error(
-                        "Overview API status: " +
-                        response.status
-                    );
-                }
-
+                const response = await fetch("/monitoring/overview");
+                if (!response.ok) throw new Error("Overview API status: " + response.status);
                 const data = await response.json();
 
-
-                // CPU
                 const cpu = data.resource_usage.cpu_percent;
+                const memory = data.resource_usage.memory_percent;
+                const disk = data.resource_usage.disk_percent;
 
-                document.getElementById("cpu").textContent =
-                    cpu + "%";
-
+                document.getElementById("cpu").textContent = cpu + "%";
                 updateBar("cpuBar", cpu);
-
-
-                // Memory
-                const memory =
-                    data.resource_usage.memory_percent;
-
-                document.getElementById("memory").textContent =
-                    memory + "%";
-
+                document.getElementById("memory").textContent = memory + "%";
                 updateBar("memoryBar", memory);
-
-
-                // Disk
-                const disk =
-                    data.resource_usage.disk_percent;
-
-                document.getElementById("disk").textContent =
-                    disk + "%";
-
+                document.getElementById("disk").textContent = disk + "%";
                 updateBar("diskBar", disk);
 
-
-                // Network interfaces
                 document.getElementById("interfaces").textContent =
-                    data.network.interfaces_up +
-                    " / " +
-                    data.network.interfaces_down;
-
-                document.getElementById(
-                    "interfaceDetails"
-                ).textContent =
-                    "UP / DOWN (Total: " +
-                    data.network.interfaces_total +
-                    ")";
-
-
-                // Total data sent
+                    data.network.interfaces_up + " / " + data.network.interfaces_down;
+                document.getElementById("interfaceDetails").textContent =
+                    "UP / DOWN (Total: " + data.network.interfaces_total + ")";
                 document.getElementById("sent").textContent =
-                    formatBytes(
-                        data.network.total_bytes_sent
-                    );
-
-
-                // Total data received
+                    formatBytes(data.network.total_bytes_sent);
                 document.getElementById("received").textContent =
-                    formatBytes(
-                        data.network.total_bytes_received
-                    );
+                    formatBytes(data.network.total_bytes_received);
 
-
-                // System information
-                status.textContent =
-                    data.system.hostname +
-                    " | " +
-                    data.system.operating_system;
-
+                status.textContent = data.system.hostname + " | " + data.system.operating_system;
                 status.classList.remove("error");
-
-
-                // Last update time
                 document.getElementById("updated").textContent =
-                    "Last update: " +
-                    new Date().toLocaleTimeString();
-
+                    "Last update: " + new Date().toLocaleTimeString();
             } catch (error) {
-                status.textContent =
-                    "Unable to load overview: " +
-                    error.message;
-
+                status.textContent = "Unable to load overview: " + error.message;
                 status.classList.add("error");
-
                 console.error(error);
             }
         }
 
-
-        // Load network traffic rate
         async function loadTraffic() {
             try {
-                const response = await fetch(
-                    "/monitoring/traffic"
-                );
-
-                if (!response.ok) {
-                    throw new Error(
-                        "Traffic API status: " +
-                        response.status
-                    );
-                }
-
+                const response = await fetch("/monitoring/traffic");
+                if (!response.ok) throw new Error("Traffic API status: " + response.status);
                 const data = await response.json();
-
-                let totalUpload = 0;
-                let totalDownload = 0;
-
-                for (const interfaceData of data.interfaces) {
-                    totalUpload += interfaceData.upload_mbps;
-                    totalDownload += interfaceData.download_mbps;
+                let upload = 0;
+                let download = 0;
+                for (const item of data.interfaces || []) {
+                    upload += Number(item.upload_mbps) || 0;
+                    download += Number(item.download_mbps) || 0;
                 }
-
-                document.getElementById(
-                    "uploadSpeed"
-                ).textContent =
-                    totalUpload.toFixed(3) + " Mbps";
-
-                document.getElementById(
-                    "downloadSpeed"
-                ).textContent =
-                    totalDownload.toFixed(3) + " Mbps";
-
+                document.getElementById("uploadSpeed").textContent = upload.toFixed(3) + " Mbps";
+                document.getElementById("downloadSpeed").textContent = download.toFixed(3) + " Mbps";
             } catch (error) {
-                document.getElementById(
-                    "uploadSpeed"
-                ).textContent = "Unavailable";
-
-                document.getElementById(
-                    "downloadSpeed"
-                ).textContent = "Unavailable";
-
-                console.error(
-                    "Traffic monitoring error:",
-                    error
-                );
+                document.getElementById("uploadSpeed").textContent = "Unavailable";
+                document.getElementById("downloadSpeed").textContent = "Unavailable";
+                console.error("Traffic monitoring error:", error);
             }
         }
 
+        function drawLineChart(canvasId, values, maxValue, suffix, lineLabel) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext("2d");
+            const rect = canvas.getBoundingClientRect();
+            const ratio = window.devicePixelRatio || 1;
+            const width = Math.max(280, rect.width);
+            const height = 220;
+            canvas.width = Math.round(width * ratio);
+            canvas.height = Math.round(height * ratio);
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            ctx.clearRect(0, 0, width, height);
 
-        // Initial dashboard load
+            const left = 42, right = 12, top = 12, bottom = 28;
+            const plotWidth = width - left - right;
+            const plotHeight = height - top - bottom;
+
+            ctx.font = "11px Arial";
+            ctx.fillStyle = "#64748b";
+            ctx.strokeStyle = "#e2e8f0";
+            ctx.lineWidth = 1;
+
+            for (let i = 0; i <= 4; i++) {
+                const y = top + plotHeight * i / 4;
+                const value = maxValue * (4 - i) / 4;
+                ctx.beginPath();
+                ctx.moveTo(left, y);
+                ctx.lineTo(width - right, y);
+                ctx.stroke();
+                ctx.textAlign = "right";
+                ctx.fillText(value.toFixed(maxValue <= 1 ? 1 : 0) + suffix, left - 7, y + 4);
+            }
+
+            if (!values.length) {
+                ctx.textAlign = "center";
+                ctx.fillText("Waiting for samples", width / 2, height / 2);
+                return;
+            }
+
+            const points = values.map((item, index) => {
+                const x = values.length === 1
+                    ? left + plotWidth / 2
+                    : left + plotWidth * index / (values.length - 1);
+                const val = Math.max(0, Math.min(maxValue, Number(item.value) || 0));
+                const y = top + plotHeight * (1 - val / maxValue);
+                return { x, y, value: val, time: item.time };
+            });
+
+            ctx.strokeStyle = "#2563eb";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            points.forEach((point, index) => {
+                if (index === 0) ctx.moveTo(point.x, point.y);
+                else ctx.lineTo(point.x, point.y);
+            });
+            ctx.stroke();
+
+            ctx.fillStyle = "#2563eb";
+            points.forEach(point => {
+                ctx.beginPath();
+                ctx.arc(point.x, point.y, 3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            const first = new Date(points[0].time).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+            const last = new Date(points[points.length - 1].time).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+            ctx.fillStyle = "#64748b";
+            ctx.textAlign = "left";
+            ctx.fillText(first, left, height - 8);
+            ctx.textAlign = "right";
+            ctx.fillText(last, width - right, height - 8);
+        }
+
+        async function loadHistory() {
+            try {
+                const response = await fetch("/monitoring/history?limit=100");
+                if (!response.ok) throw new Error("History API status: " + response.status);
+                const data = await response.json();
+                const records = data.records || [];
+                const chronological = records.slice().sort(
+                    (a, b) => new Date(a.timestamp) - new Date(b.timestamp)
+                );
+
+                const toSeries = key => chronological.map(record => ({
+                    time: record.timestamp,
+                    value: Number(record[key]) || 0
+                }));
+
+                drawLineChart("cpuChart", toSeries("cpu_usage_percent"), 100, "%", "CPU");
+                drawLineChart("memoryChart", toSeries("memory_usage_percent"), 100, "%", "Memory");
+                drawLineChart("diskChart", toSeries("disk_usage_percent"), 100, "%", "Disk");
+
+                const traffic = [];
+                for (let i = 1; i < chronological.length; i++) {
+                    const previous = chronological[i - 1];
+                    const current = chronological[i];
+                    const seconds = (new Date(current.timestamp) - new Date(previous.timestamp)) / 1000;
+                    if (seconds <= 0) continue;
+                    const sent = Math.max(0, current.bytes_sent - previous.bytes_sent);
+                    const received = Math.max(0, current.bytes_received - previous.bytes_received);
+                    traffic.push({
+                        time: current.timestamp,
+                        value: (sent * 8) / seconds / 1000000,
+                        download: (received * 8) / seconds / 1000000
+                    });
+                }
+
+                drawTrafficChart("trafficChart", traffic);
+                const countText = records.length + " saved sample" + (records.length === 1 ? "" : "s");
+                ["cpuChartNote", "memoryChartNote", "diskChartNote"].forEach(
+                    id => document.getElementById(id).textContent = countText
+                );
+                document.getElementById("trafficChartNote").textContent =
+                    countText + " · upload and download are shown as separate lines";
+            } catch (error) {
+                ["cpuChartNote", "memoryChartNote", "diskChartNote", "trafficChartNote"].forEach(
+                    id => document.getElementById(id).textContent = "History unavailable: " + error.message
+                );
+                console.error("History monitoring error:", error);
+            }
+        }
+
+        function drawTrafficChart(canvasId, values) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext("2d");
+            const rect = canvas.getBoundingClientRect();
+            const ratio = window.devicePixelRatio || 1;
+            const width = Math.max(280, rect.width);
+            const height = 220;
+            canvas.width = Math.round(width * ratio);
+            canvas.height = Math.round(height * ratio);
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            ctx.clearRect(0, 0, width, height);
+
+            const left = 42, right = 12, top = 12, bottom = 28;
+            const plotWidth = width - left - right;
+            const plotHeight = height - top - bottom;
+            const peak = Math.max(0.1, ...values.map(item => Math.max(item.value, item.download)));
+            const maxValue = peak * 1.15;
+
+            ctx.font = "11px Arial";
+            ctx.fillStyle = "#64748b";
+            ctx.strokeStyle = "#e2e8f0";
+            for (let i = 0; i <= 4; i++) {
+                const y = top + plotHeight * i / 4;
+                ctx.beginPath();
+                ctx.moveTo(left, y);
+                ctx.lineTo(width - right, y);
+                ctx.stroke();
+                ctx.textAlign = "right";
+                ctx.fillText((maxValue * (4 - i) / 4).toFixed(2), left - 7, y + 4);
+            }
+
+            if (!values.length) {
+                ctx.textAlign = "center";
+                ctx.fillText("Waiting for traffic samples", width / 2, height / 2);
+                return;
+            }
+
+            function plot(key, stroke) {
+                ctx.strokeStyle = stroke;
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                values.forEach((item, index) => {
+                    const x = values.length === 1
+                        ? left + plotWidth / 2
+                        : left + plotWidth * index / (values.length - 1);
+                    const value = Math.max(0, item[key]);
+                    const y = top + plotHeight * (1 - value / maxValue);
+                    if (index === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+            }
+
+            plot("value", "#2563eb");
+            plot("download", "#0f766e");
+
+            const first = new Date(values[0].time).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+            const last = new Date(values[values.length - 1].time).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+            ctx.fillStyle = "#64748b";
+            ctx.textAlign = "left";
+            ctx.fillText(first, left, height - 8);
+            ctx.textAlign = "right";
+            ctx.fillText(last, width - right, height - 8);
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#2563eb";
+            ctx.fillText("Upload", left, 10);
+            ctx.fillStyle = "#0f766e";
+            ctx.fillText("Download", left + 48, 10);
+        }
+
+
+        async function loadAlertHistory() {
+            const status = document.getElementById("alertHistoryStatus");
+            const tableBody = document.getElementById("alertHistoryBody");
+
+            try {
+                const response = await fetch("/monitoring/alerts/history?limit=50");
+                if (!response.ok) {
+                    throw new Error("Alert History API status: " + response.status);
+                }
+
+                const data = await response.json();
+                const records = data.records || [];
+
+                tableBody.replaceChildren();
+
+                if (!records.length) {
+                    const row = document.createElement("tr");
+                    const cell = document.createElement("td");
+                    cell.colSpan = 6;
+                    cell.className = "alert-empty";
+                    cell.textContent = "No alerts recorded yet. Alerts appear when a monitored metric crosses a threshold.";
+                    row.appendChild(cell);
+                    tableBody.appendChild(row);
+                    status.textContent = "0 saved alerts";
+                    return;
+                }
+
+                records.forEach(record => {
+                    const row = document.createElement("tr");
+
+                    const timestamp = record.timestamp
+                        ? new Date(record.timestamp).toLocaleString()
+                        : "—";
+                    const severity = String(record.severity || "UNKNOWN").toUpperCase();
+                    const severityClass = severity.toLowerCase();
+
+                    const values = [
+                        timestamp,
+                        record.metric || "—",
+                        severity,
+                        Number.isFinite(Number(record.value))
+                            ? Number(record.value).toFixed(1) + "%"
+                            : "—",
+                        Number.isFinite(Number(record.threshold))
+                            ? Number(record.threshold).toFixed(1) + "%"
+                            : "—",
+                        record.message || "—"
+                    ];
+
+                    values.forEach((value, index) => {
+                        const cell = document.createElement("td");
+
+                        if (index === 2) {
+                            const badge = document.createElement("span");
+                            badge.className = "severity " +
+                                (severityClass === "critical" ? "critical" : "warning");
+                            badge.textContent = value;
+                            cell.appendChild(badge);
+                        } else {
+                            cell.textContent = value;
+                        }
+
+                        row.appendChild(cell);
+                    });
+
+                    tableBody.appendChild(row);
+                });
+
+                status.textContent = records.length +
+                    " saved alert" + (records.length === 1 ? "" : "s") +
+                    " · refreshed " + new Date().toLocaleTimeString();
+            } catch (error) {
+                status.textContent = "Alert history unavailable: " + error.message;
+                tableBody.replaceChildren();
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 6;
+                cell.className = "alert-empty error";
+                cell.textContent = "Unable to load saved alerts.";
+                row.appendChild(cell);
+                tableBody.appendChild(row);
+                console.error("Alert history error:", error);
+            }
+        }
+
         loadDashboard();
         loadTraffic();
-
-
-        // Refresh overview every 5 seconds
+        loadHistory();
+        loadAlertHistory();
         setInterval(loadDashboard, 5000);
-
-        // Refresh traffic every 5 seconds
         setInterval(loadTraffic, 5000);
-
+        setInterval(loadHistory, 30000);
+        setInterval(loadAlertHistory, 30000);
+        window.addEventListener("resize", loadHistory);
     </script>
-
 </body>
 </html>
