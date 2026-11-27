@@ -605,13 +605,18 @@ def dashboard():
 
 @app.get("/monitoring/snmp", tags=["Monitoring"])
 def get_snmp_monitoring():
-    """Collect system and interface metrics using SNMP."""
+    """Collect SNMP metrics and process interface alerts."""
 
     from fastapi import HTTPException
     from app.snmp_monitor import collect_snmp_metrics
+    from app.snmp_alerts import process_snmp_alerts
 
     try:
-        return collect_snmp_metrics()
+        metrics = collect_snmp_metrics()
+
+        process_snmp_alerts(metrics)
+
+        return metrics
 
     except Exception as error:
         print(f"SNMP collection failed: {error}")
